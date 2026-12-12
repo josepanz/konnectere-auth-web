@@ -10,7 +10,7 @@
 > `KonnectereModule` manifest with login, password recovery, profile and security screens. Private package published
 > to GitHub Packages as `@josepanz/konnectere-auth-web`, consumed through the pnpm alias `@konnectere/auth-web`.
 
-MFE de autenticación de **Konnectere**. Habla con [`konnectere-auth-bff`](https://github.com/josepanz/konnectere-auth-bff)
+MFE de autenticación de **Konnectere** (sesión y pantallas de acceso). Habla con [`konnectere-auth-bff`](https://github.com/josepanz/konnectere-auth-bff)
 (`/api/auth/v1`): el token nunca llega al navegador, la sesión viaja en cookie httpOnly `knx_sid` y las mutaciones
 llevan `X-CSRF-Token` (cookie `knx_csrf`, lo resuelve `createFetchHttpClient` del contrato).
 
