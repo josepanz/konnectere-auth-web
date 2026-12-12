@@ -1,0 +1,4 @@
+{
+  "dist": "dist",
+  "entries": [{ "name": "js", "include": ["**/*.js"], "gzipKb": 19.76, "brotliKb": 17.08 }]
+}

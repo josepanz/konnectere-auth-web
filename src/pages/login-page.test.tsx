@@ -23,6 +23,14 @@ describe('LoginPage', () => {
     expect(screen.getByLabelText('Contraseña')).toBeInTheDocument();
   });
 
+  it('el título es un único h1 sin encabezados anidados', async () => {
+    const { container } = renderWithProviders(<LoginPage />, { route: route() });
+    await screen.findByRole('link', { name: /Keycloak/ });
+    const heading = screen.getByRole('heading', { level: 1 });
+    expect(heading.querySelector('h1,h2,h3')).toBeNull();
+    expect(container.querySelector('h3 h1')).toBeNull();
+  });
+
   it('sin proveedor de credenciales no muestra el formulario', async () => {
     bff.providers = [bff.providers[0]!];
     renderWithProviders(<LoginPage />, { route: route() });
