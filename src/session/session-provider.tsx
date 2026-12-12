@@ -43,6 +43,48 @@ async function readSession(client: AuthClient): Promise<AuthSession | null> {
 const isSessionKey = (key: readonly unknown[]): boolean =>
   sessionQueryKey.every((part, index) => key[index] === part);
 
+function deriveStatus(loading: boolean, session: AuthSession | null): SessionState['status'] {
+  if (loading) return 'loading';
+  return session ? 'authenticated' : 'anonymous';
+}
+
+/**
+ * Refresh proactivo: una renovación `refreshSkewMs` antes de `expiresAt` y una re-lectura al expirar.
+ * Cada `expiresAt` programa sus timers una sola vez: si la renovación extiende la sesión el efecto se
+ * reprograma; si no, no hay bucle y la re-lectura al expirar decide (401 => anónimo).
+ */
+function useProactiveRefresh(
+  expiresAt: number | undefined,
+  refreshSkewMs: number,
+  client: AuthClient,
+  applySession: (next: AuthSession | null) => unknown,
+) {
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (expiresAt === undefined || refreshSkewMs <= 0) return undefined;
+    const until = (target: number) => Math.min(Math.max(target - Date.now(), 0), MAX_TIMER_MS);
+    const renew = setTimeout(
+      () => {
+        client.refresh().then(
+          (fresh) => applySession(fresh),
+          (error: unknown) => {
+            if (isUnauthorized(error)) applySession(null);
+            else void queryClient.invalidateQueries({ queryKey: sessionQueryKey });
+          },
+        );
+      },
+      until(expiresAt - refreshSkewMs),
+    );
+    const expire = setTimeout(() => {
+      void queryClient.invalidateQueries({ queryKey: sessionQueryKey });
+    }, until(expiresAt));
+    return () => {
+      clearTimeout(renew);
+      clearTimeout(expire);
+    };
+  }, [expiresAt, refreshSkewMs, client, queryClient, applySession]);
+}
+
 /**
  * Mantiene la sesión del BFF en TanStack Query: lectura inicial, refetch por foco e intervalo,
  * refresh proactivo antes de `expiresAt` y manejo de 401 como estado anónimo.
@@ -74,41 +116,14 @@ export function SessionProvider({
   });
 
   const session = query.data ?? null;
-  const status =
-    query.isPending && !query.isError ? 'loading' : session ? 'authenticated' : 'anonymous';
+  const status = deriveStatus(query.isPending && !query.isError, session);
 
   const applySession = useCallback(
     (next: AuthSession | null) => queryClient.setQueryData(sessionQueryKey, next),
     [queryClient],
   );
 
-  // Refresh proactivo: una renovación `refreshSkewMs` antes de `expiresAt` y una re-lectura al expirar.
-  // Cada `expiresAt` programa sus timers una sola vez: si la renovación extiende la sesión el efecto se
-  // reprograma; si no, no hay bucle y la re-lectura al expirar decide (401 => anónimo).
-  const expiresAt = session?.expiresAt;
-  useEffect(() => {
-    if (expiresAt === undefined || refreshSkewMs <= 0) return undefined;
-    const until = (target: number) => Math.min(Math.max(target - Date.now(), 0), MAX_TIMER_MS);
-    const renew = setTimeout(
-      () => {
-        client.refresh().then(
-          (fresh) => applySession(fresh),
-          (error: unknown) => {
-            if (isUnauthorized(error)) applySession(null);
-            else void queryClient.invalidateQueries({ queryKey: sessionQueryKey });
-          },
-        );
-      },
-      until(expiresAt - refreshSkewMs),
-    );
-    const expire = setTimeout(() => {
-      void queryClient.invalidateQueries({ queryKey: sessionQueryKey });
-    }, until(expiresAt));
-    return () => {
-      clearTimeout(renew);
-      clearTimeout(expire);
-    };
-  }, [expiresAt, refreshSkewMs, client, queryClient, applySession]);
+  useProactiveRefresh(session?.expiresAt, refreshSkewMs, client, applySession);
 
   const refresh = useCallback(
     () =>
