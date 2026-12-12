@@ -1,6 +1,6 @@
 {
   "name": "@josepanz/konnectere-auth-web",
-  "version": "1.0.2",
+  "version": "1.0.3-beta.1",
   "description": "konnectere: micro frontend de autenticación y runtime de sesión",
   "license": "MIT",
   "type": "module",
