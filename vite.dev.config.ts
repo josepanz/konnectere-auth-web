@@ -9,7 +9,7 @@ const target = process.env['AUTH_BFF_URL'] ?? 'http://localhost:3001';
 export default defineConfig({
   root: resolve(import.meta.dirname, 'dev'),
   plugins: [react(), tailwindcss()],
-  define: { __AUTH_WEB_VERSION__: JSON.stringify('dev') },
+  define: { __AUTH_WEB_VERSION__: JSON.stringify('0.0.0-dev') },
   server: {
     port: 5173,
     proxy: { '/api/auth': { target, changeOrigin: false, xfwd: true } },
