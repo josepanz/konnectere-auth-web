@@ -37,11 +37,18 @@ export interface CreateAuthClientOptions {
   http?: HttpClient;
 }
 
+/** Quita las barras finales sin regex (evita backtracking superlineal). */
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === '/') end -= 1;
+  return value.slice(0, end);
+}
+
 /** Cliente tipado del BFF de autenticación. */
 export function createAuthClient(options: CreateAuthClientOptions = {}): AuthClient {
   const http =
     options.http ?? createFetchHttpClient({ baseUrl: options.baseUrl ?? DEFAULT_AUTH_BASE_URL });
-  const base = http.baseUrl.replace(/\/+$/, '');
+  const base = trimTrailingSlashes(http.baseUrl);
 
   return {
     baseUrl: http.baseUrl,
