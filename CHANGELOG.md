@@ -1,3 +1,9 @@
+## [1.0.2-next.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.1...v1.0.2-next.1) (2026-12-12)
+
+### Bug Fixes
+
+* **auth-web:** título h1 sin anidar en h3 y @konnectere/ui 1.0.2 ([8cd576c](https://github.com/josepanz/konnectere-auth-web/commit/8cd576c3610c471dfa8ffa3135a46cc1cee10bce))
+
 ## [1.0.2-beta.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.1...v1.0.2-beta.1) (2026-12-12)
 
 ### Bug Fixes
