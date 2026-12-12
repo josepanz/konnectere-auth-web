@@ -1,3 +1,9 @@
+## [1.0.4-next.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.3...v1.0.4-next.1) (2026-12-12)
+
+### Bug Fixes
+
+* **docs:** precisa el alcance del módulo en el README [auto-merge] ([4bf451a](https://github.com/josepanz/konnectere-auth-web/commit/4bf451ac8168ff8ba4670af260e5b92ae9c21e3e))
+
 ## [1.0.4-beta.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.3...v1.0.4-beta.1) (2026-12-12)
 
 ### Bug Fixes
