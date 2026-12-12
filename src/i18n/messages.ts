@@ -15,6 +15,7 @@ export const es = {
     continueWith: (name: string) => `Continuar con ${name}`,
     or: 'o',
     identifier: 'Usuario o correo',
+    // eslint-disable-next-line sonarjs/no-hardcoded-passwords -- etiqueta de UI del campo, no una credencial.
     password: 'Contraseña',
     submit: 'Ingresar',
     forgot: '¿Olvidaste tu contraseña?',
