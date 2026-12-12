@@ -30,7 +30,7 @@ function isUnauthorized(error: unknown): boolean {
   return error instanceof ProblemError && error.status === 401;
 }
 
-/** `GET /session`; un 401 es estado an�nimo (`null`), no un error. */
+/** `GET /session`; un 401 es estado anónimo (`null`), no un error. */
 async function readSession(client: AuthClient): Promise<AuthSession | null> {
   try {
     return await client.session();
@@ -82,9 +82,9 @@ export function SessionProvider({
     [queryClient],
   );
 
-  // Refresh proactivo: una renovaci�n `refreshSkewMs` antes de `expiresAt` y una re-lectura al expirar.
-  // Cada `expiresAt` programa sus timers una sola vez: si la renovaci�n extiende la sesi�n el efecto se
-  // reprograma; si no, no hay bucle y la re-lectura al expirar decide (401 => an�nimo).
+  // Refresh proactivo: una renovación `refreshSkewMs` antes de `expiresAt` y una re-lectura al expirar.
+  // Cada `expiresAt` programa sus timers una sola vez: si la renovación extiende la sesión el efecto se
+  // reprograma; si no, no hay bucle y la re-lectura al expirar decide (401 => anónimo).
   const expiresAt = session?.expiresAt;
   useEffect(() => {
     if (expiresAt === undefined || refreshSkewMs <= 0) return undefined;
@@ -128,10 +128,11 @@ export function SessionProvider({
       // 401: la sesión ya no existe en el BFF; cualquier otro error se propaga.
       if (!isUnauthorized(error)) throw error;
     }
+    // Con `endSessionUrl` se navega primero al IdP: así el redirect de RequireAuth no compite con él.
+    if (endSessionUrl) redirect(endSessionUrl);
     applySession(null);
     queryClient.removeQueries({ predicate: (q) => !isSessionKey(q.queryKey) });
-    if (endSessionUrl) redirect(endSessionUrl);
-    else onLoggedOut?.();
+    if (!endSessionUrl) onLoggedOut?.();
   }, [client, queryClient, applySession, redirect, onLoggedOut]);
 
   const hasPermission = useCallback(
