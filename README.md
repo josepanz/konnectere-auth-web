@@ -191,7 +191,7 @@ Compartidos singleton: `react`, `react-dom`, `react-router`, `@tanstack/react-qu
 ## CI y releases
 
 `CI` corre lint, typecheck, test y build. `Release` (semantic-release) publica en GitHub Packages: `master` = `latest`,
-`qa` = `rc`, `develop` = `dev`. Ver [ARCHITECTURE.md](./ARCHITECTURE.md) y [CONTRIBUTING.md](./CONTRIBUTING.md).
+`qa` = `next` (dist-tag next), `develop` = `beta` (dist-tag beta). Ver [ARCHITECTURE.md](./ARCHITECTURE.md) y [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Licencia
 
