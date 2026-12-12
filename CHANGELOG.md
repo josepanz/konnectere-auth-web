@@ -1,3 +1,9 @@
+## [1.0.3-next.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.2...v1.0.3-next.1) (2026-12-12)
+
+### Bug Fixes
+
+* **auth-web:** refactor de páginas y sesión por reglas de calidad y job security en CI ([ecd8f48](https://github.com/josepanz/konnectere-auth-web/commit/ecd8f481bd0f3a5977ea5da4da095733794cd7f4))
+
 ## [1.0.3-beta.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.2...v1.0.3-beta.1) (2026-12-12)
 
 ### Bug Fixes
