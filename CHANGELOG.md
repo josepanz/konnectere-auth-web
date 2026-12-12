@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+### Bug Fixes
+
+* **dev:** versión semver válida para el manifest en la app standalone ([1a2b27f](https://github.com/josepanz/konnectere-auth-web/commit/1a2b27f2641597297a129b1a098b837585c50cc3))
+* **session:** navegar al IdP antes de limpiar la sesión en logout y corregir acentos en comentarios ([a435f89](https://github.com/josepanz/konnectere-auth-web/commit/a435f892c6645f2e944f07f7b71987b79f612248))
+
 ## 1.0.0 (2026-12-12)
 
 ### Features
