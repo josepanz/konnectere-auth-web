@@ -8,17 +8,17 @@ Antes de empezar, leer [referencia.md](./referencia.md) para la API y [session-f
 
 Fuente: `package.json` del paquete.
 
-| Requisito                 | Valor                              | Fuente                    |
-| ------------------------- | ---------------------------------- | ------------------------- |
-| Node                      | `>=24`                             | `package.json:8-10`       |
-| Gestor de paquetes        | **pnpm** (el repo declara `pnpm@12.29.0`) | `package.json:7`   |
-| `react` / `react-dom`     | `^19.2.0`                          | `package.json:50-58`      |
-| `react-router`            | `^8.5.0`                           | `package.json:50-58`      |
-| `@tanstack/react-query`   | `^5.0.0`                           | `package.json:50-58`      |
-| `@tanstack/react-table`   | `^9.3.0`                           | `package.json:50-58`      |
-| `react-hook-form`         | `^7.60.0`                          | `package.json:50-58`      |
-| `@konnectere/contracts`   | `^1.1.0`                           | `package.json:50-58`      |
-| `@konnectere/ui`          | `^1.0.2`                           | `package.json:50-58`      |
+| Requisito               | Valor                                     | Fuente               |
+| ----------------------- | ----------------------------------------- | -------------------- |
+| Node                    | `>=24`                                    | `package.json:8-10`  |
+| Gestor de paquetes      | **pnpm** (el repo declara `pnpm@12.29.0`) | `package.json:7`     |
+| `react` / `react-dom`   | `^19.2.0`                                 | `package.json:50-58` |
+| `react-router`          | `^8.5.0`                                  | `package.json:50-58` |
+| `@tanstack/react-query` | `^5.0.0`                                  | `package.json:50-58` |
+| `@tanstack/react-table` | `^9.3.0`                                  | `package.json:50-58` |
+| `react-hook-form`       | `^7.60.0`                                 | `package.json:50-58` |
+| `@konnectere/contracts` | `^1.1.0`                                  | `package.json:50-58` |
+| `@konnectere/ui`        | `^1.0.2`                                  | `package.json:50-58` |
 
 Dependencias propias del paquete: `zod` y `@hookform/resolvers` (`package.json:60-63`). No hace falta instalarlas.
 
@@ -104,15 +104,15 @@ Sin el `@source` de `auth-web/dist`, Tailwind no genera las clases del paquete.
 
 Lo que el código hace con la configuración:
 
-| Qué configurar                | Por qué / qué lee el código                                                                                          | Fuente                              |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Base URL del BFF              | Sin `baseUrl` ni `client`, usa `/api/auth/v1`. Ese prefijo debe enrutarse al auth-bff (ej. con proxy del host).        | `src/api/auth-client.ts:14`, `:48-50` |
-| `client`                      | Si se pasa, se usa tal cual y `baseUrl` se ignora.                                                                     | `session-provider.tsx:95`, `:104-107` |
-| `refetchInterval`             | Re-lee `GET /session` cada 5 min por defecto. `false` lo desactiva.                                                    | `session-provider.tsx:97`           |
-| `refetchOnWindowFocus`        | `true` por defecto.                                                                                                    | `session-provider.tsx:98`           |
-| `refreshSkewMs`               | Renueva con `POST /refresh` 60 s antes de `expiresAt`. `0` desactiva la renovación.                                     | `session-provider.tsx:99`, `:64`    |
-| `onLoggedOut`                 | Se llama tras un logout **sin** `endSessionUrl`. Úsenla para navegar a `/auth/logged-out`.                              | `session-provider.tsx:101`, `:150`  |
-| `redirect`                    | Se usa para navegar al `endSessionUrl` del IdP. Por defecto `window.location.assign`.                                  | `session-provider.tsx:100`, `:147`  |
+| Qué configurar         | Por qué / qué lee el código                                                                                     | Fuente                                |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Base URL del BFF       | Sin `baseUrl` ni `client`, usa `/api/auth/v1`. Ese prefijo debe enrutarse al auth-bff (ej. con proxy del host). | `src/api/auth-client.ts:14`, `:48-50` |
+| `client`               | Si se pasa, se usa tal cual y `baseUrl` se ignora.                                                              | `session-provider.tsx:95`, `:104-107` |
+| `refetchInterval`      | Re-lee `GET /session` cada 5 min por defecto. `false` lo desactiva.                                             | `session-provider.tsx:97`             |
+| `refetchOnWindowFocus` | `true` por defecto.                                                                                             | `session-provider.tsx:98`             |
+| `refreshSkewMs`        | Renueva con `POST /refresh` 60 s antes de `expiresAt`. `0` desactiva la renovación.                             | `session-provider.tsx:99`, `:64`      |
+| `onLoggedOut`          | Se llama tras un logout **sin** `endSessionUrl`. Úsenla para navegar a `/auth/logged-out`.                      | `session-provider.tsx:101`, `:150`    |
+| `redirect`             | Se usa para navegar al `endSessionUrl` del IdP. Por defecto `window.location.assign`.                           | `session-provider.tsx:100`, `:147`    |
 
 Además, el host necesita un `ModuleContext` para `authModule.init` (ver paso 5): `http`, `env`, `events` y `session`. `session` se crea con `createSessionReader(queryClient)` (`src/session/session-reader.ts:7`).
 
@@ -120,19 +120,19 @@ Además, el host necesita un `ModuleContext` para `authModule.init` (ver paso 5)
 
 `authModule` (`src/module.tsx:20-82`) trae las rutas. Ojo con dos cosas:
 
-- `init(ctx)` guarda `ctx.http` y `ctx.i18n.locale`. Ver Limitaciones 1 y 2 en [referencia.md](./referencia.md#limitaciones-conocidas): ni las etiquetas de navegación cambian con el locale, ni la sesión usa `ctx.http`.
+- `init(ctx)` guarda `ctx.http` y `ctx.i18n.locale`. `init` también recalcula las etiquetas de `navigation` con ese locale. Ver Limitación 2 en [referencia.md](./referencia.md#limitaciones-conocidas): la sesión no usa `ctx.http`.
 - Las rutas son relativas a `authModule.basePath` (`/auth`).
 
 Rutas que expone el manifest:
 
-| Ruta (en el host)        | Tipo    | Fuente                       |
-| ------------------------ | ------- | ---------------------------- |
-| `/auth/login`            | pública | `module.tsx:52`              |
-| `/auth/forgot-password`  | pública | `module.tsx:53`              |
-| `/auth/reset-password`   | pública | `module.tsx:54`              |
-| `/auth/logged-out`       | pública | `module.tsx:55`              |
-| `/auth/profile`          | privada (`RequireAuth`) | `module.tsx:58-65`  |
-| `/auth/security`         | privada (`RequireAuth`) | `module.tsx:66-73`  |
+| Ruta (en el host)       | Tipo                    | Fuente             |
+| ----------------------- | ----------------------- | ------------------ |
+| `/auth/login`           | pública                 | `module.tsx:52`    |
+| `/auth/forgot-password` | pública                 | `module.tsx:53`    |
+| `/auth/reset-password`  | pública                 | `module.tsx:54`    |
+| `/auth/logged-out`      | pública                 | `module.tsx:55`    |
+| `/auth/profile`         | privada (`RequireAuth`) | `module.tsx:58-65` |
+| `/auth/security`        | privada (`RequireAuth`) | `module.tsx:66-73` |
 
 ## 6. Ejemplo completo de host (con ruta protegida y logout)
 

@@ -7,7 +7,7 @@ Fuentes principales: `src/session/session-provider.tsx`, `src/session/guards.tsx
 ## Piezas
 
 - **Caché de sesión**: una consulta de TanStack Query con clave `['knx', 'auth', 'session']` (`src/session/keys.ts:1`). `staleTime` 30 s, un reintento para errores no-401 (`session-provider.tsx:109-116`).
-- **Estado expuesto**: `status` (`loading` | `authenticated` | `anonymous`), `session`, `error`, `refresh`, `logout`, `hasPermission`, `applySession`, `client` (`session-context.ts:8-22`).
+- **Estado expuesto**: `status` (`loading` | `authenticated` | `anonymous` | `error`), `session`, `error`, `refresh`, `logout`, `hasPermission`, `applySession`, `client` (`session-context.ts:8-22`).
 - **401 = anónimo**: un `ProblemError` con status 401 se convierte en `null` y no es error (`session-provider.tsx:29-41`).
 
 ```mermaid
@@ -15,7 +15,9 @@ stateDiagram-v2
     [*] --> loading: SessionProvider monta
     loading --> authenticated: GET /session 200
     loading --> anonymous: GET /session 401
-    loading --> anonymous: error no-401 (error queda en state.error)
+    loading --> error: error no-401 (error queda en state.error)
+    error --> authenticated: refresh() / re-lectura 200
+    error --> anonymous: re-lectura 401
     authenticated --> anonymous: applySession(null) / logout / expiración / 401 al re-leer
     anonymous --> authenticated: login local / applySession(session) / re-lectura 200
 ```
@@ -37,7 +39,7 @@ sequenceDiagram
         Q-->>H: session = null, status = anonymous
     else otro error
         B-->>Q: error (un reintento)
-        Q-->>H: status = anonymous, error = ProblemError o TypeError
+        Q-->>H: status = error, error = ProblemError o TypeError (RequireAuth no redirige)
     end
     Note over H,B: Luego, cada refetchInterval (5 min por defecto),<br/>al recuperar el foco (refetchOnWindowFocus) y en refresh()
 ```

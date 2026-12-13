@@ -53,13 +53,13 @@ describe('SessionProvider', () => {
     expect(screen.getByTestId('error')).toHaveTextContent('ok');
   });
 
-  it('un error de servidor deja anónimo y expone el error', async () => {
+  it('un error de servidor deja status error (no anónimo) y expone el error', async () => {
     server.use(http.get(`${BASE}/session`, () => problem(503, 'Unavailable')));
     renderWithProviders(<Probe />, { session: { client: undefined } });
     await waitFor(() => expect(screen.getByTestId('error')).toHaveTextContent('error'), {
       timeout: 4000,
     });
-    expect(screen.getByTestId('status')).toHaveTextContent('anonymous');
+    expect(screen.getByTestId('status')).toHaveTextContent('error');
   });
 
   it('refresh re-lee la sesión', async () => {
@@ -242,6 +242,32 @@ describe('guards', () => {
       `/auth/login?returnTo=${encodeURIComponent('/private/doc?x=1#h')}`,
     );
     expect(screen.queryByText('secreto')).not.toBeInTheDocument();
+  });
+
+  it('RequireAuth con error de servidor no redirige, muestra error y recupera al reintentar', async () => {
+    bff.session = sampleSession;
+    let fail = true;
+    server.use(
+      http.get(`${BASE}/session`, () =>
+        fail ? problem(503, 'Unavailable') : HttpResponse.json(sampleSession),
+      ),
+    );
+    const user = userEvent.setup();
+    renderWithProviders(null, {
+      route: '/private/doc',
+      routes: routes(
+        <RequireAuth>
+          <p>secreto</p>
+        </RequireAuth>,
+      ),
+      session: { client: undefined },
+    });
+    const retry = await screen.findByRole('button', { name: 'Reintentar' }, { timeout: 4000 });
+    expect(screen.getByTestId('location')).toHaveTextContent('/private/doc');
+    expect(screen.queryByText('pantalla login')).not.toBeInTheDocument();
+    fail = false;
+    await user.click(retry);
+    expect(await screen.findByText('secreto')).toBeInTheDocument();
   });
 
   it('RequireAuth muestra el fallback mientras carga y el contenido con sesión', async () => {
