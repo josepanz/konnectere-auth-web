@@ -8,18 +8,18 @@ import {
   FormLabel,
   FormMessage,
   Input,
+  type TFunction,
 } from '@konnectere/ui';
 import { useState } from 'react';
 import { useForm, type UseFormReturn } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { z } from 'zod';
-import { useMessages } from '../i18n/i18n';
-import type { Messages } from '../i18n/messages';
 import { authPaths } from '../lib/paths';
 import { fieldErrorsFromProblem, problemStatus } from '../lib/problem';
 import { useSession } from '../session/session-context';
 import { AuthLayout } from './auth-layout';
 import { FormAlert } from './form-error';
+import { useAuthT } from '../i18n/use-auth-t';
 
 interface FormValues {
   password: string;
@@ -40,35 +40,37 @@ function applyFieldErrors(error: unknown, form: FieldSetter): boolean {
   return first !== undefined;
 }
 
-function resetErrorMessage(code: number | undefined, t: Messages): string {
-  return code === 401 ? t.reset.invalidToken : t.common.unexpectedError;
+function resetErrorMessage(code: number | undefined, t: TFunction): string {
+  return code === 401 ? t('reset.invalidToken') : t('common.unexpectedError');
 }
 
 function MissingToken() {
-  const t = useMessages();
+  const t = useAuthT();
   return (
-    <AuthLayout title={t.reset.title}>
-      <FormAlert message={t.reset.missingToken} />
+    <AuthLayout title={t('reset.title')}>
+      <FormAlert message={t('reset.missingToken')} />
       <Link
         to={authPaths.forgotPassword}
         className="text-center text-sm text-primary underline-offset-4 hover:underline"
       >
-        {t.reset.requestNew}
+        {t('reset.requestNew')}
       </Link>
     </AuthLayout>
   );
 }
 
+const POLICY_KEYS = ['reset.policy.1', 'reset.policy.2', 'reset.policy.3'] as const;
+
 function PasswordPolicy() {
-  const t = useMessages();
+  const t = useAuthT();
   return (
     <section aria-labelledby="password-policy" className="rounded-md bg-muted p-3 text-sm">
       <h2 id="password-policy" className="font-medium">
-        {t.reset.policyTitle}
+        {t('reset.policyTitle')}
       </h2>
       <ul className="mt-1 list-disc pl-5 text-muted-foreground">
-        {t.reset.policy.map((rule) => (
-          <li key={rule}>{rule}</li>
+        {POLICY_KEYS.map((key) => (
+          <li key={key}>{t(key)}</li>
         ))}
       </ul>
     </section>
@@ -76,17 +78,17 @@ function PasswordPolicy() {
 }
 
 function ResetPasswordForm({ token }: { token: string }) {
-  const t = useMessages();
+  const t = useAuthT();
   const { client } = useSession();
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
 
   const schema = z
     .object({
-      password: z.string().min(1, t.login.required),
-      confirm: z.string().min(1, t.login.required),
+      password: z.string().min(1, t('login.required')),
+      confirm: z.string().min(1, t('login.required')),
     })
-    .refine((v) => v.password === v.confirm, { path: ['confirm'], message: t.reset.mismatch });
+    .refine((v) => v.password === v.confirm, { path: ['confirm'], message: t('reset.mismatch') });
   type Values = z.infer<typeof schema>;
   const form = useForm<Values>({
     resolver: zodResolver(schema),
@@ -107,7 +109,7 @@ function ResetPasswordForm({ token }: { token: string }) {
   });
 
   return (
-    <AuthLayout title={t.reset.title} description={t.reset.subtitle}>
+    <AuthLayout title={t('reset.title')} description={t('reset.subtitle')}>
       <FormAlert message={formError} />
       <PasswordPolicy />
       <Form {...form}>
@@ -117,7 +119,7 @@ function ResetPasswordForm({ token }: { token: string }) {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t.reset.password}</FormLabel>
+                <FormLabel>{t('reset.password')}</FormLabel>
                 <FormControl>
                   <Input type="password" autoComplete="new-password" autoFocus {...field} />
                 </FormControl>
@@ -130,7 +132,7 @@ function ResetPasswordForm({ token }: { token: string }) {
             name="confirm"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t.reset.confirm}</FormLabel>
+                <FormLabel>{t('reset.confirm')}</FormLabel>
                 <FormControl>
                   <Input type="password" autoComplete="new-password" {...field} />
                 </FormControl>
@@ -139,7 +141,7 @@ function ResetPasswordForm({ token }: { token: string }) {
             )}
           />
           <Button type="submit" loading={form.formState.isSubmitting}>
-            {t.reset.submit}
+            {t('reset.submit')}
           </Button>
         </form>
       </Form>

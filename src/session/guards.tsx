@@ -3,8 +3,8 @@ import { ErrorState, Spinner } from '@konnectere/ui';
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { authPaths } from '../lib/paths';
-import { useMessages } from '../i18n/i18n';
 import { useSession } from './session-context';
+import { useAuthT } from '../i18n/use-auth-t';
 
 export interface RequireAuthProps {
   children: ReactNode;
@@ -27,7 +27,7 @@ export function RequireAuth({
   loginPath = authPaths.login,
 }: RequireAuthProps) {
   const { status, refresh } = useSession();
-  const t = useMessages();
+  const t = useAuthT();
   const location = useLocation();
   if (status === 'loading') {
     return (
@@ -45,9 +45,9 @@ export function RequireAuth({
       <>
         {errorFallback ?? (
           <ErrorState
-            title={t.guard.sessionErrorTitle}
-            description={t.guard.sessionErrorDescription}
-            retryLabel={t.common.retry}
+            title={t('guard.sessionErrorTitle')}
+            description={t('guard.sessionErrorDescription')}
+            retryLabel={t('common.retry')}
             onRetry={() => {
               refresh().catch(() => undefined);
             }}
@@ -79,13 +79,16 @@ export function RequirePermission({
   forbidden,
 }: RequirePermissionProps) {
   const { status, hasPermission } = useSession();
-  const t = useMessages();
+  const t = useAuthT();
   if (status === 'loading' || status === 'error') return null;
   if (hasPermission(permission, mode)) return <>{children}</>;
   return (
     <>
       {forbidden ?? (
-        <ErrorState title={t.guard.forbiddenTitle} description={t.guard.forbiddenDescription} />
+        <ErrorState
+          title={t('guard.forbiddenTitle')}
+          description={t('guard.forbiddenDescription')}
+        />
       )}
     </>
   );

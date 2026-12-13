@@ -13,18 +13,18 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { z } from 'zod';
-import { useMessages } from '../i18n/i18n';
 import { authPaths } from '../lib/paths';
 import { useSession } from '../session/session-context';
 import { AuthLayout } from './auth-layout';
 import { FormAlert } from './form-error';
+import { useAuthT } from '../i18n/use-auth-t';
 
 export function ForgotPasswordPage() {
-  const t = useMessages();
+  const t = useAuthT();
   const { client } = useSession();
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const schema = z.object({ identifier: z.string().trim().min(1, t.login.required) });
+  const schema = z.object({ identifier: z.string().trim().min(1, t('login.required')) });
   type Values = z.infer<typeof schema>;
   const form = useForm<Values>({
     resolver: zodResolver(schema),
@@ -37,14 +37,14 @@ export function ForgotPasswordPage() {
       await client.forgotPassword({ identifier });
       setSent(true);
     } catch {
-      setError(t.common.unexpectedError);
+      setError(t('common.unexpectedError'));
     }
   });
 
   return (
-    <AuthLayout title={t.forgot.title} description={t.forgot.subtitle}>
+    <AuthLayout title={t('forgot.title')} description={t('forgot.subtitle')}>
       <FormAlert message={error} />
-      <FormAlert message={sent ? t.forgot.sent : null} variant="success" />
+      <FormAlert message={sent ? t('forgot.sent') : null} variant="success" />
       {sent ? null : (
         <Form {...form}>
           <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
@@ -53,7 +53,7 @@ export function ForgotPasswordPage() {
               name="identifier"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t.login.identifier}</FormLabel>
+                  <FormLabel>{t('login.identifier')}</FormLabel>
                   <FormControl>
                     <Input autoComplete="username" autoFocus {...field} />
                   </FormControl>
@@ -62,7 +62,7 @@ export function ForgotPasswordPage() {
               )}
             />
             <Button type="submit" loading={form.formState.isSubmitting}>
-              {t.forgot.submit}
+              {t('forgot.submit')}
             </Button>
           </form>
         </Form>
@@ -71,7 +71,7 @@ export function ForgotPasswordPage() {
         to={authPaths.login}
         className="text-center text-sm text-primary underline-offset-4 hover:underline"
       >
-        {t.forgot.backToLogin}
+        {t('forgot.backToLogin')}
       </Link>
     </AuthLayout>
   );
