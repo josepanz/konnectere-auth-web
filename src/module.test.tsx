@@ -1,9 +1,11 @@
 import { createEventBus, moduleSchema, type HttpClient } from '@konnectere/contracts';
+import { I18nProvider, useT } from '@konnectere/ui';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { createAuthClient, DEFAULT_AUTH_BASE_URL } from './api/auth-client';
 import { getDefaultAuthClient, setModuleHttp } from './api/default-client';
-import { I18nProvider, messagesFor, setLocale, useMessages } from './i18n/i18n';
+import { authText, setLocale } from './i18n/i18n';
+import { authMessages } from './i18n/messages';
 import authModule, { authModule as named } from './index';
 import { sampleSession } from './test/bff';
 
@@ -63,7 +65,7 @@ describe('authModule', () => {
     const client = getDefaultAuthClient();
     await client.providers();
     expect(get).toHaveBeenCalledWith('/providers');
-    expect(messagesFor('en-US').login.title).toBe('Sign in');
+    expect(authText('en-US', 'login.title')).toBe('Sign in');
     const [account] = authModule.navigation;
     expect(account?.label).toBe('My account');
     expect(account?.children?.map((c) => c.label)).toEqual(['Profile', 'Security']);
@@ -111,22 +113,29 @@ describe('createAuthClient', () => {
 
 describe('i18n', () => {
   function Title() {
-    return <p>{useMessages().login.title}</p>;
+    return <p>{useT('auth')('login.title')}</p>;
   }
-  it('usa el locale del provider y cae en es', () => {
+  it('usa el locale del I18nProvider de ui', () => {
     render(
-      <I18nProvider locale="en">
+      <I18nProvider locale="en" disablePersistence>
         <Title />
       </I18nProvider>,
     );
     expect(screen.getByText('Sign in')).toBeInTheDocument();
-    expect(messagesFor('fr').login.title).toBe('Iniciar sesión');
   });
-  it('sin provider usa el locale global', () => {
-    setLocale('en');
+  it('sin provider muestra es y authText cae en es', () => {
     render(<Title />);
-    expect(screen.getByText('Sign in')).toBeInTheDocument();
-    setLocale(undefined);
+    expect(screen.getByText('Iniciar sesión')).toBeInTheDocument();
+    expect(authText('fr', 'login.title')).toBe('Iniciar sesión');
+    expect(authText('es', 'no.existe')).toBe('no.existe');
+  });
+  it('es y en tienen las mismas claves y placeholders', () => {
+    const { es, en } = authMessages.messages;
+    expect(Object.keys(en ?? {}).sort()).toEqual(Object.keys(es ?? {}).sort());
+    const holders = (text: string) => text.match(/\{\w+\}/g) ?? [];
+    for (const [key, text] of Object.entries(es ?? {})) {
+      expect(holders(en?.[key] ?? ''), key).toEqual(holders(text));
+    }
   });
   it('expone la sesión de ejemplo coherente', () => {
     expect(sampleSession.permissions.length).toBeGreaterThan(0);
