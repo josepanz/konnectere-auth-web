@@ -8,7 +8,7 @@ src/
   session/    session-provider.tsx (TanStack Query, refresh proactivo), session-context.ts (useSession/usePermission),
               guards.tsx (RequireAuth/RequirePermission), session-reader.ts (SessionReader del contrato), keys.ts
   pages/      login, forgot-password, reset-password, logged-out, profile, security
-  i18n/       catálogos es/en, I18nProvider, useMessages
+  i18n/       namespace `auth` (es/en, defineMessages de ui), useAuthT, authText
   lib/        return-to (saneo), problem (errores de campo), permissions (agrupación), paths
   module.tsx  manifest KonnectereModule (defineModule)
 dev/          host de desarrollo (no se publica)
