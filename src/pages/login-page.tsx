@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,
+  ErrorState,
   Form,
   FormControl,
   FormField,
@@ -11,7 +12,7 @@ import {
   Input,
   Separator,
   Skeleton,
-  ErrorState,
+  type TFunction,
 } from '@konnectere/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -20,8 +21,6 @@ import { useForm } from 'react-hook-form';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { z } from 'zod';
 import type { AuthProvider } from '../api/types';
-import { useMessages } from '../i18n/i18n';
-import type { Messages } from '../i18n/messages';
 import { authPaths } from '../lib/paths';
 import { problemStatus } from '../lib/problem';
 import { safeReturnTo } from '../lib/return-to';
@@ -29,11 +28,12 @@ import { providersQueryKey } from '../session/keys';
 import { useSession } from '../session/session-context';
 import { AuthLayout } from './auth-layout';
 import { FormAlert } from './form-error';
+import { useAuthT } from '../i18n/use-auth-t';
 
-function loginErrorMessage(code: number | undefined, t: Messages): string {
-  if (code === 401) return t.login.invalidCredentials;
-  if (code === 400) return t.login.invalidInput;
-  return t.common.unexpectedError;
+function loginErrorMessage(code: number | undefined, t: TFunction): string {
+  if (code === 401) return t('login.invalidCredentials');
+  if (code === 400) return t('login.invalidInput');
+  return t('common.unexpectedError');
 }
 
 interface LocalLoginFormProps {
@@ -43,12 +43,12 @@ interface LocalLoginFormProps {
 }
 
 function LocalLoginForm({ local, returnTo, onError }: LocalLoginFormProps) {
-  const t = useMessages();
+  const t = useAuthT();
   const { client, applySession } = useSession();
   const navigate = useNavigate();
   const schema = z.object({
-    identifier: z.string().trim().min(1, t.login.required),
-    password: z.string().min(1, t.login.required),
+    identifier: z.string().trim().min(1, t('login.required')),
+    password: z.string().min(1, t('login.required')),
   });
   type Values = z.infer<typeof schema>;
   const form = useForm<Values>({
@@ -82,7 +82,7 @@ function LocalLoginForm({ local, returnTo, onError }: LocalLoginFormProps) {
           name="identifier"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t.login.identifier}</FormLabel>
+              <FormLabel>{t('login.identifier')}</FormLabel>
               <FormControl>
                 <Input autoComplete="username" autoFocus {...field} />
               </FormControl>
@@ -95,7 +95,7 @@ function LocalLoginForm({ local, returnTo, onError }: LocalLoginFormProps) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t.login.password}</FormLabel>
+              <FormLabel>{t('login.password')}</FormLabel>
               <FormControl>
                 <Input type="password" autoComplete="current-password" {...field} />
               </FormControl>
@@ -104,13 +104,13 @@ function LocalLoginForm({ local, returnTo, onError }: LocalLoginFormProps) {
           )}
         />
         <Button type="submit" loading={form.formState.isSubmitting}>
-          {t.login.submit}
+          {t('login.submit')}
         </Button>
         <Link
           to={authPaths.forgotPassword}
           className="text-center text-sm text-primary underline-offset-4 hover:underline"
         >
-          {t.login.forgot}
+          {t('login.forgot')}
         </Link>
       </form>
     </Form>
@@ -123,20 +123,20 @@ interface ProvidersStatusProps {
 }
 
 function ProvidersStatus({ query, empty }: ProvidersStatusProps) {
-  const t = useMessages();
+  const t = useAuthT();
   if (query.isPending) return <Skeleton className="h-9 w-full" />;
   if (query.isError) {
     return (
       <ErrorState
-        title={t.login.providersError}
+        title={t('login.providersError')}
         description=""
         onRetry={() => void query.refetch()}
-        retryLabel={t.common.retry}
+        retryLabel={t('common.retry')}
       />
     );
   }
   if (query.isSuccess && empty) {
-    return <p className="text-sm text-muted-foreground">{t.login.noProviders}</p>;
+    return <p className="text-sm text-muted-foreground">{t('login.noProviders')}</p>;
   }
   return null;
 }
@@ -147,7 +147,7 @@ interface OidcButtonsProps {
 }
 
 function OidcButtons({ providers, returnTo }: OidcButtonsProps) {
-  const t = useMessages();
+  const t = useAuthT();
   const { client } = useSession();
   return (
     <div className="flex flex-col gap-2">
@@ -155,7 +155,7 @@ function OidcButtons({ providers, returnTo }: OidcButtonsProps) {
         <Button key={provider.id} asChild variant="outline">
           <a href={client.loginUrl(provider.id, returnTo)}>
             {provider.icon ? <Icon name={provider.icon} /> : null}
-            {t.login.continueWith(provider.displayName)}
+            {t('login.continueWith', { name: provider.displayName })}
           </a>
         </Button>
       ))}
@@ -164,7 +164,7 @@ function OidcButtons({ providers, returnTo }: OidcButtonsProps) {
 }
 
 export function LoginPage() {
-  const t = useMessages();
+  const t = useAuthT();
   const { client, status } = useSession();
   const [params] = useSearchParams();
   const returnTo = params.get('returnTo') ?? undefined;
@@ -185,15 +185,15 @@ export function LoginPage() {
   const resetDone = params.get('reset') === '1';
 
   return (
-    <AuthLayout title={t.login.title} description={t.login.subtitle}>
-      <FormAlert message={resetDone ? t.login.resetDone : null} variant="success" />
-      <FormAlert message={callbackFailed ? t.login.providerError : formError} />
+    <AuthLayout title={t('login.title')} description={t('login.subtitle')}>
+      <FormAlert message={resetDone ? t('login.resetDone') : null} variant="success" />
+      <FormAlert message={callbackFailed ? t('login.providerError') : formError} />
       <ProvidersStatus query={providersQuery} empty={providers.length === 0} />
       {oidc.length > 0 ? <OidcButtons providers={oidc} returnTo={returnTo} /> : null}
       {oidc.length > 0 && local ? (
         <div className="flex items-center gap-3 text-xs text-muted-foreground" aria-hidden>
           <Separator className="flex-1" />
-          {t.login.or}
+          {t('login.or')}
           <Separator className="flex-1" />
         </div>
       ) : null}
