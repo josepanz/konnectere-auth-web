@@ -8,6 +8,8 @@ export const es = {
   guard: {
     forbiddenTitle: 'Acceso denegado',
     forbiddenDescription: 'No tenés permisos para ver esta sección.',
+    sessionErrorTitle: 'No pudimos verificar tu sesión',
+    sessionErrorDescription: 'Hubo un problema de conexión con el servidor. Intentá de nuevo.',
   },
   login: {
     title: 'Iniciar sesión',
@@ -106,6 +108,8 @@ export const en: Messages = {
   guard: {
     forbiddenTitle: 'Access denied',
     forbiddenDescription: 'You do not have permission to view this section.',
+    sessionErrorTitle: 'We could not verify your session',
+    sessionErrorDescription: 'There was a connection problem with the server. Please try again.',
   },
   login: {
     title: 'Sign in',

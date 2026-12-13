@@ -64,7 +64,17 @@ describe('authModule', () => {
     await client.providers();
     expect(get).toHaveBeenCalledWith('/providers');
     expect(messagesFor('en-US').login.title).toBe('Sign in');
+    const [account] = authModule.navigation;
+    expect(account?.label).toBe('My account');
+    expect(account?.children?.map((c) => c.label)).toEqual(['Profile', 'Security']);
     setLocale(undefined);
+    await authModule.init?.({
+      http,
+      env: {},
+      events: createEventBus(),
+      session: { current: () => null, can: () => false, subscribe: () => () => {} },
+    });
+    expect(authModule.navigation[0]?.label).toBe('Mi cuenta');
     setModuleHttp(undefined);
     expect(getDefaultAuthClient().baseUrl).toBe(DEFAULT_AUTH_BASE_URL);
   });
