@@ -9,13 +9,13 @@ Documentación técnica del micro frontend de autenticación y runtime de sesió
 
 ## Contenido
 
-| Archivo                              | Para qué sirve                                                                                                    |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| [README.md](./README.md)             | Este índice: qué hay en cada archivo y cómo se verificaron los ejemplos.                                          |
-| [referencia.md](./referencia.md)     | Cada export público: props, opciones, valores del contexto, endpoints del cliente, tipos, ejemplos y limitaciones. |
-| [implementacion.md](./implementacion.md) | Paso a paso desde cero: registro privado, alias de instalación, `SessionProvider`, rutas, login, casos de uso y Module Federation. |
-| [session-flow.md](./session-flow.md) | Flujo de sesión con diagramas: lectura, login OIDC y local, guards, renovación, logout y reset de contraseña.      |
-| [troubleshooting.md](./troubleshooting.md) | Errores y estados que el código lanza o maneja, con causa y solución.                                               |
+| Archivo                                    | Para qué sirve                                                                                                                     |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [README.md](./README.md)                   | Este índice: qué hay en cada archivo y cómo se verificaron los ejemplos.                                                           |
+| [referencia.md](./referencia.md)           | Cada export público: props, opciones, valores del contexto, endpoints del cliente, tipos, ejemplos y limitaciones.                 |
+| [implementacion.md](./implementacion.md)   | Paso a paso desde cero: registro privado, alias de instalación, `SessionProvider`, rutas, login, casos de uso y Module Federation. |
+| [session-flow.md](./session-flow.md)       | Flujo de sesión con diagramas: lectura, login OIDC y local, guards, renovación, logout y reset de contraseña.                      |
+| [troubleshooting.md](./troubleshooting.md) | Errores y estados que el código lanza o maneja, con causa y solución.                                                              |
 
 ## Orden de lectura sugerido
 
