@@ -211,8 +211,8 @@ importers:
         specifier: npm:@josepanz/konnectere-tsconfig@^1.5.0
         version: '@josepanz/konnectere-tsconfig@1.5.0'
       '@konnectere/ui':
-        specifier: npm:@josepanz/konnectere-ui@^1.0.2
-        version: '@josepanz/konnectere-ui@1.0.2(@tanstack/react-table@9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)'
+        specifier: npm:@josepanz/konnectere-ui@^1.1.0
+        version: '@josepanz/konnectere-ui@1.1.0(@tanstack/react-table@9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)'
       '@module-federation/vite':
         specifier: 1.26.0
         version: 1.26.0(typescript@7.0.2)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -715,8 +715,8 @@ packages:
   '@josepanz/konnectere-tsconfig@1.5.0':
     resolution: {integrity: sha512-LRwWFWiuPRIXGdpdWQcQeGpeAjsk9yWdCC03s7U4SQcrUbfDqBhAORMmGK8IoeT93B2PCoiJk6jB7BlYggcwNg==, tarball: https://npm.pkg.github.com/download/@josepanz/konnectere-tsconfig/1.5.0/77ee5b302f353776b35ece6e67917001d77bc09f}
 
-  '@josepanz/konnectere-ui@1.0.2':
-    resolution: {integrity: sha512-A96DITOS24Oh7JYfnMbigKXmyBqHWruf3kFZlKFGS+kmyv6FbPEdWZuE8MbFfkMoEQ2zEGBvwjiDX280v4NHqw==, tarball: https://npm.pkg.github.com/download/@josepanz/konnectere-ui/1.0.2/fc22e18606abece87e7ea958a1ade54826ee31c3}
+  '@josepanz/konnectere-ui@1.1.0':
+    resolution: {integrity: sha512-r53+f9f57orGTeVLScvOqVJXPepXM3KA3nwGaoau38lK94weywu1zaJeKmobe00W1dkohIocgQG2y23A5apNAA==, tarball: https://npm.pkg.github.com/download/@josepanz/konnectere-ui/1.1.0/356f02dcb4338e43a2a8827165c88eff36fb2700}
     engines: {node: '>=24'}
     peerDependencies:
       '@tanstack/react-table': ^9.3.0
@@ -4647,7 +4647,7 @@ snapshots:
 
   '@josepanz/konnectere-tsconfig@1.5.0': {}
 
-  '@josepanz/konnectere-ui@1.0.2(@tanstack/react-table@9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
+  '@josepanz/konnectere-ui@1.1.0(@tanstack/react-table@9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/react-table': 9.3.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
