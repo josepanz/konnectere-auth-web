@@ -10,13 +10,24 @@ export interface RequireAuthProps {
   children: ReactNode;
   /** Qué mostrar mientras se resuelve la sesión. Por defecto un spinner. */
   fallback?: ReactNode;
+  /** Qué mostrar si la sesión no pudo leerse (red, 5xx). Por defecto un `ErrorState` con reintento. */
+  errorFallback?: ReactNode;
   /** Ruta del login del host. Por defecto `/auth/login`. */
   loginPath?: string;
 }
 
-/** Renderiza `children` sólo con sesión; sin sesión redirige a `<loginPath>?returnTo=<ubicación actual>`. */
-export function RequireAuth({ children, fallback, loginPath = authPaths.login }: RequireAuthProps) {
-  const { status } = useSession();
+/**
+ * Renderiza `children` sólo con sesión; sin sesión (401) redirige a `<loginPath>?returnTo=<ubicación actual>`.
+ * Si la lectura de la sesión falla por otra causa (red, 5xx) no redirige: muestra un error con reintento.
+ */
+export function RequireAuth({
+  children,
+  fallback,
+  errorFallback,
+  loginPath = authPaths.login,
+}: RequireAuthProps) {
+  const { status, refresh } = useSession();
+  const t = useMessages();
   const location = useLocation();
   if (status === 'loading') {
     return (
@@ -25,6 +36,22 @@ export function RequireAuth({ children, fallback, loginPath = authPaths.login }:
           <div className="flex justify-center p-12">
             <Spinner />
           </div>
+        )}
+      </>
+    );
+  }
+  if (status === 'error') {
+    return (
+      <>
+        {errorFallback ?? (
+          <ErrorState
+            title={t.guard.sessionErrorTitle}
+            description={t.guard.sessionErrorDescription}
+            retryLabel={t.common.retry}
+            onRetry={() => {
+              refresh().catch(() => undefined);
+            }}
+          />
         )}
       </>
     );
@@ -53,7 +80,7 @@ export function RequirePermission({
 }: RequirePermissionProps) {
   const { status, hasPermission } = useSession();
   const t = useMessages();
-  if (status === 'loading') return null;
+  if (status === 'loading' || status === 'error') return null;
   if (hasPermission(permission, mode)) return <>{children}</>;
   return (
     <>

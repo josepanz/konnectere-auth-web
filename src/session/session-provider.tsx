@@ -43,9 +43,14 @@ async function readSession(client: AuthClient): Promise<AuthSession | null> {
 const isSessionKey = (key: readonly unknown[]): boolean =>
   sessionQueryKey.every((part, index) => key[index] === part);
 
-function deriveStatus(loading: boolean, session: AuthSession | null): SessionState['status'] {
+function deriveStatus(
+  loading: boolean,
+  failed: boolean,
+  session: AuthSession | null,
+): SessionState['status'] {
   if (loading) return 'loading';
-  return session ? 'authenticated' : 'anonymous';
+  if (session) return 'authenticated';
+  return failed ? 'error' : 'anonymous';
 }
 
 /**
@@ -116,7 +121,12 @@ export function SessionProvider({
   });
 
   const session = query.data ?? null;
-  const status = deriveStatus(query.isPending && !query.isError, session);
+  // `failed`: la lectura falló y no hay ningún dato previo (ni sesión ni 401); no se asume anónimo.
+  const status = deriveStatus(
+    query.isPending && !query.isError,
+    query.isError && query.data === undefined,
+    session,
+  );
 
   const applySession = useCallback(
     (next: AuthSession | null) => queryClient.setQueryData(sessionQueryKey, next),
