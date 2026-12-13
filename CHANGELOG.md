@@ -1,3 +1,9 @@
+## [1.0.5-next.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.4...v1.0.5-next.1) (2026-12-13)
+
+### Bug Fixes
+
+* estado de error recuperable en la sesión, etiquetas de navegación con i18n y docs ([166cc9f](https://github.com/josepanz/konnectere-auth-web/commit/166cc9ffaa8c167f9b69cfc4e5dc366cd37592e3))
+
 ## [1.0.5-beta.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.4...v1.0.5-beta.1) (2026-12-13)
 
 ### Bug Fixes
