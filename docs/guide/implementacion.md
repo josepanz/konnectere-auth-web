@@ -1,6 +1,6 @@
 # Implementación paso a paso
 
-Guía para integrar `@josepanz/konnectere-auth-web` (versión `1.0.4`, según `package.json:3`) en una aplicación host desde cero. Los ejemplos de código se compilan con TypeScript contra el fuente del paquete (ver [README.md](./README.md#verificación-de-los-ejemplos)).
+Guía para integrar `@josepanz/konnectere-auth-web` (versión `1.1.0`, según `package.json:3`) en una aplicación host desde cero. Los ejemplos de código se compilan con TypeScript contra el fuente del paquete (ver [README.md](./README.md#verificación-de-los-ejemplos)).
 
 Antes de empezar, leer [referencia.md](./referencia.md) para la API y [session-flow.md](./session-flow.md) para el flujo de sesión.
 
@@ -18,7 +18,7 @@ Fuente: `package.json` del paquete.
 | `@tanstack/react-table` | `^9.3.0`                                  | `package.json:50-58` |
 | `react-hook-form`       | `^7.60.0`                                 | `package.json:50-58` |
 | `@konnectere/contracts` | `^1.1.0`                                  | `package.json:50-58` |
-| `@konnectere/ui`        | `^1.0.2`                                  | `package.json:50-58` |
+| `@konnectere/ui`        | `^1.1.0`                                  | `package.json:50-58` |
 
 Dependencias propias del paquete: `zod` y `@hookform/resolvers` (`package.json:60-63`). No hace falta instalarlas.
 
@@ -56,8 +56,8 @@ El paquete se instala con un **alias**: en el proyecto se importa como `@konnect
 Comando (pnpm):
 
 ```bash
-pnpm add "@konnectere/auth-web@npm:@josepanz/konnectere-auth-web@^1.0.4"
-pnpm add "@konnectere/contracts@npm:@josepanz/konnectere-contracts@^1.5.0" "@konnectere/ui@npm:@josepanz/konnectere-ui@^1.0.2"
+pnpm add "@konnectere/auth-web@npm:@josepanz/konnectere-auth-web@^1.1.0"
+pnpm add "@konnectere/contracts@npm:@josepanz/konnectere-contracts@^1.5.0" "@konnectere/ui@npm:@josepanz/konnectere-ui@^1.1.0"
 pnpm add react@^19.2.0 react-dom@^19.2.0 react-router@^8.5.0 @tanstack/react-query@^5.0.0 @tanstack/react-table@^9.3.0 react-hook-form@^7.60.0
 ```
 
@@ -66,9 +66,9 @@ Entradas equivalentes en `package.json` del host (sección `dependencies`, como 
 ```json
 {
   "dependencies": {
-    "@konnectere/auth-web": "npm:@josepanz/konnectere-auth-web@^1.0.4",
+    "@konnectere/auth-web": "npm:@josepanz/konnectere-auth-web@^1.1.0",
     "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@^1.5.0",
-    "@konnectere/ui": "npm:@josepanz/konnectere-ui@^1.0.2",
+    "@konnectere/ui": "npm:@josepanz/konnectere-ui@^1.1.0",
     "@tanstack/react-query": "^5.0.0",
     "@tanstack/react-table": "^9.3.0",
     "react": "^19.2.0",
@@ -81,7 +81,7 @@ Entradas equivalentes en `package.json` del host (sección `dependencies`, como 
 
 Notas:
 
-- Las versiones de `@konnectere/contracts` y `@konnectere/ui` son las mismas que usa el repo como `devDependencies` (`package.json:64-80`). El mínimo de peers es `^1.1.0` y `^1.0.2`.
+- Las versiones de `@konnectere/contracts` y `@konnectere/ui` son las mismas que usa el repo como `devDependencies` (`package.json:64-80`). El mínimo de peers es `^1.1.0` y `^1.1.0`.
 - `konnectere-admin-web` declara el mismo alias en `devDependencies` (`konnectere-admin-web/package.json:68`). Elijan `dependencies` o `devDependencies` según cómo consuma el host el paquete. Lo que el código exige es que el host tenga las peers instaladas.
 - Versión: el shell declara `1.0.4-beta.1` (`konnectere-shell/package.json:40`). Confirmen con `pnpm list @konnectere/auth-web` qué versión resuelve su proyecto.
 

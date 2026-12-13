@@ -31,7 +31,7 @@ Paquete **privado** (GitHub Packages, ver [ADR 0006](https://github.com/josepanz
   "dependencies": {
     "@konnectere/auth-web": "npm:@josepanz/konnectere-auth-web@^1.0.0",
     "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@^1.1.0",
-    "@konnectere/ui": "npm:@josepanz/konnectere-ui@^1.0.0",
+    "@konnectere/ui": "npm:@josepanz/konnectere-ui@^1.1.0",
     "@tanstack/react-query": "^5.0.0",
     "@tanstack/react-table": "^9.3.0",
     "react": "^19.2.0",
@@ -159,8 +159,10 @@ Navegación: "Mi cuenta" (`user`) con hijos Perfil (`user`) y Seguridad (`shield
 
 ## i18n
 
-Catálogos por locale en `src/i18n/messages.ts` (`es` por defecto, `en` de ejemplo). El locale sale de
-`ctx.i18n.locale` (vía `init`) o de `<I18nProvider locale="en">`. Para agregar un idioma, sumar una entrada a `catalogs`.
+Todos los textos y aria-labels viven en el namespace `auth` (`src/i18n/messages.ts`, `defineMessages` de
+`@konnectere/ui`) con `es` (default) y `en`. Las pantallas usan `useT('auth')`: el idioma lo decide el único
+`I18nProvider` del host (el shell; en standalone, `dev/main.tsx` con un `LocaleSwitcher`). La navegación del manifest usa
+`ctx.i18n.locale`. Para agregar un idioma, sumar un objeto al `defineMessages` con las mismas claves.
 
 ## Desarrollo standalone
 

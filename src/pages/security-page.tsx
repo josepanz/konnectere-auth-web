@@ -1,16 +1,17 @@
-import { Button, createDataTableColumns, DataTable, PageHeader } from '@konnectere/ui';
+import { Button, createDataTableColumns, DataTable, PageHeader, useI18n } from '@konnectere/ui';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import type { LoginEvent, LoginEventsPage } from '../api/types';
-import { currentLocaleTag, useMessages } from '../i18n/i18n';
 import { loginEventsQueryKey } from '../session/keys';
 import { useSession } from '../session/session-context';
+import { useAuthT } from '../i18n/use-auth-t';
 
 const PAGE_SIZE = 20;
 const columnHelper = createDataTableColumns<LoginEvent>();
 
 export function SecurityPage() {
-  const t = useMessages();
+  const t = useAuthT();
+  const { formatDate } = useI18n();
   const { client } = useSession();
   const query = useInfiniteQuery<
     LoginEventsPage,
@@ -30,22 +31,22 @@ export function SecurityPage() {
     () =>
       columnHelper.columns([
         columnHelper.accessor('createdAt', {
-          header: t.security.date,
-          cell: (info) => new Date(info.getValue()).toLocaleString(currentLocaleTag()),
+          header: t('security.date'),
+          cell: (info) => formatDate(info.getValue(), { dateStyle: 'medium', timeStyle: 'medium' }),
         }),
-        columnHelper.accessor('type', { header: t.security.event }),
+        columnHelper.accessor('type', { header: t('security.event') }),
         columnHelper.accessor((row) => row.provider ?? '', {
           id: 'provider',
-          header: t.security.provider,
+          header: t('security.provider'),
         }),
         columnHelper.accessor((row) => row.method ?? '', {
           id: 'method',
-          header: t.security.method,
+          header: t('security.method'),
         }),
-        columnHelper.accessor((row) => row.ip ?? '', { id: 'ip', header: t.security.ip }),
+        columnHelper.accessor((row) => row.ip ?? '', { id: 'ip', header: t('security.ip') }),
         columnHelper.accessor((row) => row.userAgent ?? '', {
           id: 'userAgent',
-          header: t.security.device,
+          header: t('security.device'),
         }),
       ]),
     [t],
@@ -53,16 +54,16 @@ export function SecurityPage() {
 
   return (
     <div className="flex flex-col gap-4 p-4">
-      <PageHeader title={t.security.title} description={t.security.description} />
+      <PageHeader title={t('security.title')} description={t('security.description')} />
       <DataTable
-        aria-label={t.security.title}
+        aria-label={t('security.title')}
         columns={columns}
         data={query.data ?? []}
         getRowId={(row) => row.id}
         loading={query.isPending}
-        error={query.isError ? t.security.loadError : undefined}
+        error={query.isError ? t('security.loadError') : undefined}
         onRetry={() => void query.refetch()}
-        emptyTitle={t.security.empty}
+        emptyTitle={t('security.empty')}
         disablePagination
       />
       {query.hasNextPage ? (
@@ -72,7 +73,7 @@ export function SecurityPage() {
             loading={query.isFetchingNextPage}
             onClick={() => void query.fetchNextPage()}
           >
-            {t.security.loadMore}
+            {t('security.loadMore')}
           </Button>
         </div>
       ) : null}

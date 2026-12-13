@@ -1,6 +1,6 @@
 # Referencia de la API pública
 
-Referencia de cada export de `@josepanz/konnectere-auth-web` (versión `1.0.4`, según `package.json`).
+Referencia de cada export de `@josepanz/konnectere-auth-web` (versión `1.1.0`, según `package.json`).
 
 En los consumidores el paquete se importa con el alias `@konnectere/auth-web` (ver [implementacion.md](./implementacion.md)). Todos los ejemplos usan ese alias.
 
@@ -16,21 +16,20 @@ Las fuentes se citan como `ruta:línea` relativas a la raíz del repo `konnecter
 
 Fuente: `src/index.ts`.
 
-| Export                                                                                                                                                                                 | Tipo                | Fuente               |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------- |
-| `authModule` (named) y `default`                                                                                                                                                       | `KonnectereModule`  | `src/index.ts:1`     |
-| `createAuthClient`, `DEFAULT_AUTH_BASE_URL`                                                                                                                                            | función, constante  | `src/index.ts:2-7`   |
-| `AuthClient`, `CreateAuthClientOptions`                                                                                                                                                | tipos               | `src/index.ts:5-6`   |
-| `AuthProvider`, `AuthSession`, `ForgotPasswordInput`, `LocalLoginInput`, `LocalLoginResult`, `LoginEvent`, `LoginEventsPage`, `LoginEventsQuery`, `LogoutResult`, `ResetPasswordInput` | tipos               | `src/index.ts:8-19`  |
-| `SessionProvider`, `SessionProviderProps`                                                                                                                                              | componente, tipo    | `src/index.ts:20`    |
-| `useSession`, `usePermission`, `SessionState`, `SessionStatus`                                                                                                                         | hooks, tipos        | `src/index.ts:21-26` |
-| `RequireAuth`, `RequirePermission`, `RequireAuthProps`, `RequirePermissionProps`                                                                                                       | componentes, tipos  | `src/index.ts:27-32` |
-| `createSessionReader`                                                                                                                                                                  | función             | `src/index.ts:33`    |
-| `sessionQueryKey`                                                                                                                                                                      | constante           | `src/index.ts:34`    |
-| `I18nProvider`, `messagesFor`                                                                                                                                                          | componente, función | `src/index.ts:35`    |
-| `catalogs`, `en`, `es`, `Messages`                                                                                                                                                     | constantes, tipo    | `src/index.ts:36`    |
-| `AUTH_BASE_PATH`, `authPaths`                                                                                                                                                          | constantes          | `src/index.ts:37`    |
-| `groupPermissionsByModule`                                                                                                                                                             | función             | `src/index.ts:38`    |
+| Export                                                                                                                                                                                 | Tipo               | Fuente               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------------- |
+| `authModule` (named) y `default`                                                                                                                                                       | `KonnectereModule` | `src/index.ts:1`     |
+| `createAuthClient`, `DEFAULT_AUTH_BASE_URL`                                                                                                                                            | función, constante | `src/index.ts:2-7`   |
+| `AuthClient`, `CreateAuthClientOptions`                                                                                                                                                | tipos              | `src/index.ts:5-6`   |
+| `AuthProvider`, `AuthSession`, `ForgotPasswordInput`, `LocalLoginInput`, `LocalLoginResult`, `LoginEvent`, `LoginEventsPage`, `LoginEventsQuery`, `LogoutResult`, `ResetPasswordInput` | tipos              | `src/index.ts:8-19`  |
+| `SessionProvider`, `SessionProviderProps`                                                                                                                                              | componente, tipo   | `src/index.ts:20`    |
+| `useSession`, `usePermission`, `SessionState`, `SessionStatus`                                                                                                                         | hooks, tipos       | `src/index.ts:21-26` |
+| `RequireAuth`, `RequirePermission`, `RequireAuthProps`, `RequirePermissionProps`                                                                                                       | componentes, tipos | `src/index.ts:27-32` |
+| `createSessionReader`                                                                                                                                                                  | función            | `src/index.ts:33`    |
+| `sessionQueryKey`                                                                                                                                                                      | constante          | `src/index.ts:34`    |
+| `authMessages`                                                                                                                                                                         | `MessageCatalog`   | `src/index.ts:35`    |
+| `AUTH_BASE_PATH`, `authPaths`                                                                                                                                                          | constantes         | `src/index.ts:37`    |
+| `groupPermissionsByModule`                                                                                                                                                             | función            | `src/index.ts:38`    |
 
 Los exports de `package.json` son sólo `"."` y `"./package.json"` (`package.json:15-21`). No hay imports profundos (`@konnectere/auth-web/dist/...`).
 
@@ -400,7 +399,7 @@ Ejemplo: ver `createAuthClient` arriba.
 | `routes.private` | `profile`, `security`, ambas envueltas en `RequireAuth`                                                 | `module.tsx:57-74`                   |
 | `init(ctx)`      | `setModuleHttp(ctx.http)` y `setLocale(ctx.i18n?.locale)`                                               | `module.tsx:76-79`                   |
 
-Las rutas son relativas a `basePath`. Las etiquetas de navegación nacen en español y `init(ctx)` las recalcula con `ctx.i18n.locale`.
+Las rutas son relativas a `basePath`. Las etiquetas de navegación nacen en español y `init(ctx)` las recalcula con `ctx.i18n.locale`, leyendo el catálogo `auth` (`authText`, sin overrides del operador).
 
 ### Ejemplo
 
@@ -420,69 +419,29 @@ export const authNavigation = authModule.navigation;
 
 ---
 
-## I18nProvider
+## authMessages (i18n)
 
-**Qué hace**: fija el catálogo de mensajes para el subárbol. Fuente: `src/i18n/i18n.tsx:21-23`.
+**Qué es**: el catálogo del namespace `auth` (`es` y `en`), registrado con `defineMessages('auth', ...)` de `@konnectere/ui` (`src/i18n/messages.ts`). Claves planas `seccion.clave`: `common.*`, `guard.*`, `login.*`, `forgot.*`, `reset.*` (incluye `reset.policy.1..3`), `loggedOut.*`, `profile.*` (incluye `profile.methods.oidc|local`), `security.*`, `nav.*`. Los textos con parámetros usan `{name}` (por ejemplo `login.continueWith`).
 
-**Dónde**: host, opcional. Sin provider, `useMessages()` usa el locale global que fija `init(ctx)` (`i18n.tsx:9-11`, `:26-28`).
+**Cómo se traduce**: las pantallas usan `useT('auth')` de `@konnectere/ui`, así que el idioma lo decide el único `I18nProvider` del host (el shell; en desarrollo standalone, `dev/main.tsx`). Sin provider se ve `es`. Las fechas (`profile.expiresAt`, tabla de seguridad) usan `formatDate` de `useI18n`.
 
-| Prop       | Tipo        | Default     | Descripción                                                             | Fuente                  |
-| ---------- | ----------- | ----------- | ----------------------------------------------------------------------- | ----------------------- |
-| `locale`   | `string`    | (requerido) | Locale; `es-PY` cae en `es`, cualquier locale sin catálogo cae en `es`. | `i18n.tsx:21`, `:14-17` |
-| `children` | `ReactNode` | (requerido) | Subárbol.                                                               | `i18n.tsx:21`           |
+**Cambiar textos sin recompilar**: overrides del operador, p. ej. `{ "es": { "auth": { "login.submit": "Entrar" } } }` (ver la guía de `@konnectere/ui`, `docs/guide/i18n-marca.md`). La navegación del manifest ("Mi cuenta", "Perfil", "Seguridad") se arma en `init(ctx)` con `ctx.i18n.locale` y no aplica overrides.
+
+**Agregar un idioma**: sumar un objeto al `defineMessages('auth', ...)` (`pt: { ... }`) con las mismas claves; un test verifica la paridad de claves y de `{placeholders}` entre `es` y `en`.
+
+**Migración desde 1.0.x**: `I18nProvider`, `messagesFor`, `catalogs`, `es`, `en` y `Messages` (catálogo anidado propio de auth-web) ya no se exportan. Usá `I18nProvider` de `@konnectere/ui` y `authMessages`.
 
 ### Ejemplo
 
 ```tsx
-import { I18nProvider } from '@konnectere/auth-web';
+import { authMessages } from '@konnectere/auth-web';
+import { I18nProvider } from '@konnectere/ui';
 import type { ReactNode } from 'react';
 
-export function AuthLocale({ locale, children }: { locale: string; children: ReactNode }) {
-  return <I18nProvider locale={locale}>{children}</I18nProvider>;
-}
-```
+export const spanishKeys = Object.keys(authMessages.messages['es'] ?? {});
 
----
-
-## messagesFor
-
-**Qué hace**: devuelve el catálogo `Messages` del locale: toma el subtag primario en minúsculas (`en-US` → `en`) y cae en `es` si no existe (`src/i18n/i18n.tsx:14-17`).
-
-**Parámetros**: `locale: string`. **Retorno**: `Messages`.
-
-### Ejemplo
-
-```tsx
-import { messagesFor } from '@konnectere/auth-web';
-
-export const loginTitleEn: string = messagesFor('en-US').login.title; // 'Sign in'
-export const loginTitleFr: string = messagesFor('fr').login.title; // cae en 'es'
-```
-
----
-
-## catalogs, en, es y Messages
-
-**Qué son**:
-
-- `es`: catálogo español, por defecto (`src/i18n/messages.ts:1-95`).
-- `en`: catálogo inglés (`src/i18n/messages.ts:99-189`).
-- `catalogs: Record<string, Messages>` = `{ es, en }` (`messages.ts:191`).
-- `Messages`: `typeof es` (`messages.ts:97`). `en` está tipado como `Messages`.
-
-Claves de primer nivel: `common`, `guard`, `login`, `forgot`, `reset`, `loggedOut`, `profile`, `security`, `nav`.
-
-### Ejemplo
-
-```tsx
-import { catalogs, en, es, type Messages } from '@konnectere/auth-web';
-
-export const available: string[] = Object.keys(catalogs);
-export const spanish: Messages = es;
-export const english: Messages = en;
-
-export function forgotSubmitLabel(messages: Messages): string {
-  return messages.forgot.submit;
+export function Host({ children }: { children: ReactNode }) {
+  return <I18nProvider locale="en">{children}</I18nProvider>;
 }
 ```
 
@@ -566,7 +525,6 @@ Todos se exportan con `export type` desde `src/index.ts`. Definiciones: `src/api
 | `RequirePermissionProps`  | Ver `RequirePermission`                                                                                                                                                                                                 | `guards.tsx:39-45`                      |
 | `CreateAuthClientOptions` | Ver `createAuthClient`                                                                                                                                                                                                  | `auth-client.ts:33-38`                  |
 | `AuthClient`              | Ver `createAuthClient`                                                                                                                                                                                                  | `auth-client.ts:16-31`                  |
-| `Messages`                | `typeof es`                                                                                                                                                                                                             | `i18n/messages.ts:97`                   |
 
 ### Ejemplo
 
@@ -600,7 +558,7 @@ No están en `src/index.ts` y el `exports` del paquete no permite importarlos po
 | `problemStatus(error)`                                                    | `error.status` si es `ProblemError`; si no, `undefined`.                              | `src/lib/problem.ts:3-5`         |
 | `fieldErrorsFromProblem(error, field)`                                    | Extrae `errors` (por campo) de un problem+json; si no hay, asigna `detail` a `field`. | `src/lib/problem.ts:11-29`       |
 | `setModuleHttp`, `getDefaultAuthClient`                                   | Guardan `ctx.http` y devuelven un cliente con él. Sólo los usa `module.test.tsx`.     | `src/api/default-client.ts:8-17` |
-| `setLocale`, `DEFAULT_LOCALE`, `useMessages`, `currentLocaleTag`          | Locale global y hooks internos.                                                       | `src/i18n/i18n.tsx`              |
+| `setLocale`, `DEFAULT_LOCALE`, `currentLocaleTag`, `authText`, `useAuthT` | Locale de `init(ctx)` para la navegación y traductor interno del namespace `auth`.    | `src/i18n/`                      |
 | `sessionQueryKey` (exportada), `providersQueryKey`, `loginEventsQueryKey` | Las dos últimas son internas.                                                         | `src/session/keys.ts:1-3`        |
 
 ---

@@ -1,6 +1,6 @@
 # Flujo de sesión
 
-Describe sólo lo que implementa el código de `konnectere-auth-web` (versión `1.0.4`). Los detalles del BFF (redirect al IdP, cookies, CSRF del lado servidor) no están en este repo. Donde el código depende del BFF, se indica.
+Describe sólo lo que implementa el código de `konnectere-auth-web` (versión `1.1.0`). Los detalles del BFF (redirect al IdP, cookies, CSRF del lado servidor) no están en este repo. Donde el código depende del BFF, se indica.
 
 Fuentes principales: `src/session/session-provider.tsx`, `src/session/guards.tsx`, `src/session/session-context.ts`, `src/api/auth-client.ts`, `src/pages/login-page.tsx`, `src/pages/reset-password-page.tsx`, `src/pages/forgot-password-page.tsx`, `src/pages/profile-page.tsx`.
 

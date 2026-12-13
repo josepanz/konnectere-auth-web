@@ -10,26 +10,36 @@ import {
   CardTitle,
   getInitials,
   PageHeader,
+  type TFunction,
+  useI18n,
 } from '@konnectere/ui';
 import { useState } from 'react';
-import { currentLocaleTag, useMessages } from '../i18n/i18n';
 import { groupPermissionsByModule } from '../lib/permissions';
 import { useSession } from '../session/session-context';
 import { FormAlert } from './form-error';
+import { useAuthT } from '../i18n/use-auth-t';
 
 type Session = NonNullable<ReturnType<typeof useSession>['session']>;
 type Feedback = { ok: boolean; text: string } | null;
 
+function authMethodLabel(t: TFunction, method: string): string {
+  return method === 'oidc' || method === 'local' ? t(`profile.methods.${method}`) : method;
+}
+
 function IdentityCard({ session }: { session: Session }) {
-  const t = useMessages();
+  const t = useAuthT();
+  const { formatDate } = useI18n();
   const name = session.displayName ?? session.username;
   const rows: [string, string][] = [
-    [t.profile.username, session.username],
-    ...(session.email ? ([[t.profile.email, session.email]] as [string, string][]) : []),
-    [t.profile.userId, session.userId],
-    [t.profile.provider, session.provider],
-    [t.profile.method, t.profile.methods[session.authMethod] ?? session.authMethod],
-    [t.profile.expiresAt, new Date(session.expiresAt).toLocaleString(currentLocaleTag())],
+    [t('profile.username'), session.username],
+    ...(session.email ? ([[t('profile.email'), session.email]] as [string, string][]) : []),
+    [t('profile.userId'), session.userId],
+    [t('profile.provider'), session.provider],
+    [t('profile.method'), authMethodLabel(t, session.authMethod)],
+    [
+      t('profile.expiresAt'),
+      formatDate(session.expiresAt, { dateStyle: 'medium', timeStyle: 'medium' }),
+    ],
   ];
   return (
     <Card>
@@ -49,10 +59,10 @@ function IdentityCard({ session }: { session: Session }) {
             </div>
           ))}
           <div>
-            <dt className="text-xs text-muted-foreground">{t.profile.roles}</dt>
+            <dt className="text-xs text-muted-foreground">{t('profile.roles')}</dt>
             <dd className="flex flex-wrap gap-1 text-sm">
               {session.roles.length === 0
-                ? t.profile.noRoles
+                ? t('profile.noRoles')
                 : session.roles.map((role) => <Badge key={role}>{role}</Badge>)}
             </dd>
           </div>
@@ -70,14 +80,14 @@ interface PermissionsCardProps {
 }
 
 function PermissionsCard({ permissions, busy, feedback, onRefresh }: PermissionsCardProps) {
-  const t = useMessages();
+  const t = useAuthT();
   const groups = groupPermissionsByModule(permissions);
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-4">
-        <CardTitle>{t.profile.permissions}</CardTitle>
+        <CardTitle>{t('profile.permissions')}</CardTitle>
         <Button variant="outline" size="sm" loading={busy} onClick={onRefresh}>
-          {busy ? t.profile.refreshing : t.profile.refreshPermissions}
+          {busy ? t('profile.refreshing') : t('profile.refreshPermissions')}
         </Button>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -85,7 +95,7 @@ function PermissionsCard({ permissions, busy, feedback, onRefresh }: Permissions
           <FormAlert message={feedback.text} variant={feedback.ok ? 'success' : 'destructive'} />
         ) : null}
         {groups.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t.profile.noPermissions}</p>
+          <p className="text-sm text-muted-foreground">{t('profile.noPermissions')}</p>
         ) : (
           groups.map((group) => (
             <section key={group.module} aria-label={group.module}>
@@ -106,7 +116,7 @@ function PermissionsCard({ permissions, busy, feedback, onRefresh }: Permissions
 }
 
 export function ProfilePage() {
-  const t = useMessages();
+  const t = useAuthT();
   const { session, client, applySession } = useSession();
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -117,9 +127,9 @@ export function ProfilePage() {
     setFeedback(null);
     try {
       applySession(await client.refreshPermissions());
-      setFeedback({ ok: true, text: t.profile.refreshed });
+      setFeedback({ ok: true, text: t('profile.refreshed') });
     } catch {
-      setFeedback({ ok: false, text: t.profile.refreshError });
+      setFeedback({ ok: false, text: t('profile.refreshError') });
     } finally {
       setBusy(false);
     }
@@ -127,7 +137,7 @@ export function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-6 p-4">
-      <PageHeader title={t.profile.title} description={t.profile.description} />
+      <PageHeader title={t('profile.title')} description={t('profile.description')} />
       <IdentityCard session={session} />
       <PermissionsCard
         permissions={session.permissions}

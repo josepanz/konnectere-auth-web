@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Errores y estados que el código de `konnectere-auth-web` (versión `1.0.4`) lanza, maneja o muestra. Cada entrada indica el mensaje o la condición exacta, la causa más probable según el código y la solución. Los textos de UI son los del catálogo `es` (`src/i18n/messages.ts`).
+Errores y estados que el código de `konnectere-auth-web` (versión `1.1.0`) lanza, maneja o muestra. Cada entrada indica el mensaje o la condición exacta, la causa más probable según el código y la solución. Los textos de UI son los del catálogo `es` del namespace `auth` (`src/i18n/messages.ts`).
 
 Lo que no aparece aquí no lo emite este paquete: por ejemplo, errores de instalación de npm/pnpm o errores de build de Vite no tienen un mensaje propio del código.
 
@@ -159,12 +159,15 @@ Búsqueda usada para el inventario: `grep -rn "throw new Error\|problem\|catch" 
 - **Condición**: el host lee `authModule.navigation` antes de ejecutar `init(ctx)`, o `ctx.i18n` no trae `locale`. `init` recalcula las etiquetas con `ctx.i18n.locale`; hasta entonces (o sin locale) salen en español.
 - **Solución**: leer `navigation` después de `init` (el shell ya lo hace) y pasar `i18n.locale` en el contexto.
 
-### Locale sin catálogo
+### Locale sin catálogo o clave sin traducir
 
-- **Condición**: `messagesFor('fr')` o cualquier locale sin catálogo devuelve `es`, sin aviso (`src/i18n/i18n.tsx:14-17`).
-- **Solución**: sumar el catálogo en `src/i18n/messages.ts` (`catalogs`) o aceptar el fallback.
+- **Condición**: el idioma activo no tiene catálogo `auth` (por ejemplo `fr`) o falta una clave. `useT` cae en el idioma de respaldo (`es`) y, si la clave tampoco existe, muestra la clave; en desarrollo emite `console.warn`.
+- **Solución**: sumar el idioma en `defineMessages('auth', ...)` (`src/i18n/messages.ts`) o aceptar el fallback. Para renombrar un texto sin recompilar, usar overrides del `I18nProvider`.
 
-## Configuración del cliente y entorno
+### Los textos de auth no cambian de idioma
+
+- **Condición**: el host no monta `I18nProvider` de `@konnectere/ui` (sin provider todo sale en `es`), o monta otra copia del paquete.
+- **Solución**: montar un único `I18nProvider` en la raíz (el shell lo hace; en standalone, `dev/main.tsx`).
 
 ### Peticiones a otra base URL que la del host
 
