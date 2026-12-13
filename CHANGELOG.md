@@ -1,3 +1,15 @@
+## [1.1.0-next.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.5...v1.1.0-next.1) (2026-12-13)
+
+### Features
+
+* **i18n:** textos de auth en el namespace auth (es/en) sobre la i18n de ui ([9628af6](https://github.com/josepanz/konnectere-auth-web/commit/9628af6102f2483414e07e17d645163e55dcbbae))
+
+## [1.1.0-beta.1](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.5...v1.1.0-beta.1) (2026-12-13)
+
+### Features
+
+* **i18n:** textos de auth en el namespace auth (es/en) sobre la i18n de ui ([9628af6](https://github.com/josepanz/konnectere-auth-web/commit/9628af6102f2483414e07e17d645163e55dcbbae))
+
 ## [1.0.5](https://github.com/josepanz/konnectere-auth-web/compare/v1.0.4...v1.0.5) (2026-12-13)
 
 ### Bug Fixes

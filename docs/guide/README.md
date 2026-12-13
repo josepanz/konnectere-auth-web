@@ -3,7 +3,7 @@
 Documentación técnica del micro frontend de autenticación y runtime de sesión del ecosistema konnectere.
 
 - **Paquete**: `@josepanz/konnectere-auth-web`
-- **Versión documentada**: `1.0.4` (campo `version` de `package.json`)
+- **Versión documentada**: `1.1.0` (campo `version` de `package.json`)
 - **Módulo**: `id: 'auth'`, `basePath: '/auth'`
 - **Import en los consumidores**: `@konnectere/auth-web` (alias, ver [implementacion.md](./implementacion.md#2-instalar-con-alias-de-importación))
 

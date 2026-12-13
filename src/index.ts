@@ -32,7 +32,6 @@ export {
 } from './session/guards';
 export { createSessionReader } from './session/session-reader';
 export { sessionQueryKey } from './session/keys';
-export { I18nProvider, messagesFor } from './i18n/i18n';
-export { catalogs, en, es, type Messages } from './i18n/messages';
+export { authMessages } from './i18n/messages';
 export { AUTH_BASE_PATH, authPaths } from './lib/paths';
 export { groupPermissionsByModule } from './lib/permissions';

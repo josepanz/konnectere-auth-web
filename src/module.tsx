@@ -1,6 +1,6 @@
 import { defineModule, type KonnectereModule, type NavItem } from '@konnectere/contracts';
 import { setModuleHttp } from './api/default-client';
-import { DEFAULT_LOCALE, currentLocaleTag, messagesFor, setLocale } from './i18n/i18n';
+import { DEFAULT_LOCALE, authText, currentLocaleTag, setLocale } from './i18n/i18n';
 import { AUTH_BASE_PATH, authPaths } from './lib/paths';
 import { ForgotPasswordPage } from './pages/forgot-password-page';
 import { LoggedOutPage } from './pages/logged-out-page';
@@ -12,25 +12,25 @@ import { RequireAuth } from './session/guards';
 
 /** Navegación del módulo con las etiquetas del locale dado (`es` si no hay catálogo). */
 function buildNavigation(locale: string): NavItem[] {
-  const t = messagesFor(locale);
+  const t = (key: string) => authText(locale, key);
   return [
     {
       id: 'auth-account',
-      label: t.nav.account,
+      label: t('nav.account'),
       path: authPaths.profile,
       icon: 'user',
       order: 900,
       children: [
         {
           id: 'auth-profile',
-          label: t.nav.profile,
+          label: t('nav.profile'),
           path: authPaths.profile,
           icon: 'user',
           order: 1,
         },
         {
           id: 'auth-security',
-          label: t.nav.security,
+          label: t('nav.security'),
           path: authPaths.security,
           icon: 'shield',
           order: 2,
