@@ -117,7 +117,7 @@ root.render(
 
 function Layout() {
   const { status, session, hasPermission, logout } = useSession();
-  // status: 'loading' | 'authenticated' | 'anonymous'
+  // status: 'loading' | 'authenticated' | 'anonymous' | 'error' (error = fallo no-401 al leer la sesión; RequireAuth no redirige)
   // hasPermission('crm:contacts.update') / hasPermission(['a:b.c', 'd:e.f'], 'all')
   // logout(): POST /logout; si el BFF devuelve endSessionUrl navega al IdP.
   return /* ... */ null;

@@ -27,12 +27,12 @@ Búsqueda usada para el inventario: `grep -rn "throw new Error\|problem\|catch" 
 
 ## Estados de sesión
 
-### Sesión "anónima" aunque el usuario ya había entrado (error no-401)
+### El usuario ve "No pudimos verificar tu sesión" (error no-401)
 
-- **Condición**: `GET /session` falla con un error que no es 401 (5xx, red, `TypeError`). `status` queda en `anonymous` y `error` tiene el valor (`src/session/session-provider.tsx:119` y `:163`). Tras un reintento (`:112`).
-- **Síntoma**: `RequireAuth` redirige a `/auth/login?returnTo=…` aunque el usuario tenga sesión. La prueba `session.test.tsx:56` lo fija así.
+- **Condición**: `GET /session` falla con un error que no es 401 (5xx, red, `TypeError`) y no hay sesión previa. `status` queda en `'error'` y `error` tiene el valor (tras un reintento).
+- **Síntoma**: `RequireAuth` no redirige; muestra un error con botón "Reintentar" (o el `errorFallback` del host). Al recuperarse el BFF, reintentar (o el refetch por foco/intervalo) vuelve a `authenticated`.
 - **Causa**: BFF caído, proxy mal configurado (en dev, `/api/auth` sin destino), o red.
-- **Solución**: leer `error` en `useSession()` para mostrar un estado de error propio antes de redirigir, o pasar un `client` con reintentos. El comportamiento no es configurable hoy (ver Limitación 3 en [referencia.md](./referencia.md#limitaciones-conocidas)).
+- **Solución**: restablecer el BFF; el host puede pasar `errorFallback` o leer `status === 'error'` en `useSession()`.
 
 ### `GET /session` con 401: "no hay sesión"
 
@@ -156,8 +156,8 @@ Búsqueda usada para el inventario: `grep -rn "throw new Error\|problem\|catch" 
 
 ### Menú "Mi cuenta" en español aunque el locale sea `en`
 
-- **Condición**: `navigation` del manifest usa `messagesFor('es')` fijado al cargar el módulo (`src/module.tsx:13`, `:28-29`). `init(ctx)` no lo recalcula.
-- **Solución**: documentado como limitación (ver [referencia.md](./referencia.md#limitaciones-conocidas), punto 1). El resto de las pantallas sí usa `ctx.i18n.locale`.
+- **Condición**: el host lee `authModule.navigation` antes de ejecutar `init(ctx)`, o `ctx.i18n` no trae `locale`. `init` recalcula las etiquetas con `ctx.i18n.locale`; hasta entonces (o sin locale) salen en español.
+- **Solución**: leer `navigation` después de `init` (el shell ya lo hace) y pasar `i18n.locale` en el contexto.
 
 ### Locale sin catálogo
 

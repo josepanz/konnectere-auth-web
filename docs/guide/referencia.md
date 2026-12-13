@@ -16,21 +16,21 @@ Las fuentes se citan como `ruta:línea` relativas a la raíz del repo `konnecter
 
 Fuente: `src/index.ts`.
 
-| Export                                                                                                                  | Tipo                        | Fuente                             |
-| ----------------------------------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------- |
-| `authModule` (named) y `default`                                                                                        | `KonnectereModule`          | `src/index.ts:1`                   |
-| `createAuthClient`, `DEFAULT_AUTH_BASE_URL`                                                                             | función, constante          | `src/index.ts:2-7`                 |
-| `AuthClient`, `CreateAuthClientOptions`                                                                                 | tipos                       | `src/index.ts:5-6`                 |
-| `AuthProvider`, `AuthSession`, `ForgotPasswordInput`, `LocalLoginInput`, `LocalLoginResult`, `LoginEvent`, `LoginEventsPage`, `LoginEventsQuery`, `LogoutResult`, `ResetPasswordInput` | tipos | `src/index.ts:8-19`      |
-| `SessionProvider`, `SessionProviderProps`                                                                               | componente, tipo            | `src/index.ts:20`                  |
-| `useSession`, `usePermission`, `SessionState`, `SessionStatus`                                                          | hooks, tipos                | `src/index.ts:21-26`               |
-| `RequireAuth`, `RequirePermission`, `RequireAuthProps`, `RequirePermissionProps`                                        | componentes, tipos          | `src/index.ts:27-32`               |
-| `createSessionReader`                                                                                                   | función                     | `src/index.ts:33`                  |
-| `sessionQueryKey`                                                                                                       | constante                   | `src/index.ts:34`                  |
-| `I18nProvider`, `messagesFor`                                                                                           | componente, función         | `src/index.ts:35`                  |
-| `catalogs`, `en`, `es`, `Messages`                                                                                      | constantes, tipo            | `src/index.ts:36`                  |
-| `AUTH_BASE_PATH`, `authPaths`                                                                                           | constantes                  | `src/index.ts:37`                  |
-| `groupPermissionsByModule`                                                                                              | función                     | `src/index.ts:38`                  |
+| Export                                                                                                                                                                                 | Tipo                | Fuente               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------- |
+| `authModule` (named) y `default`                                                                                                                                                       | `KonnectereModule`  | `src/index.ts:1`     |
+| `createAuthClient`, `DEFAULT_AUTH_BASE_URL`                                                                                                                                            | función, constante  | `src/index.ts:2-7`   |
+| `AuthClient`, `CreateAuthClientOptions`                                                                                                                                                | tipos               | `src/index.ts:5-6`   |
+| `AuthProvider`, `AuthSession`, `ForgotPasswordInput`, `LocalLoginInput`, `LocalLoginResult`, `LoginEvent`, `LoginEventsPage`, `LoginEventsQuery`, `LogoutResult`, `ResetPasswordInput` | tipos               | `src/index.ts:8-19`  |
+| `SessionProvider`, `SessionProviderProps`                                                                                                                                              | componente, tipo    | `src/index.ts:20`    |
+| `useSession`, `usePermission`, `SessionState`, `SessionStatus`                                                                                                                         | hooks, tipos        | `src/index.ts:21-26` |
+| `RequireAuth`, `RequirePermission`, `RequireAuthProps`, `RequirePermissionProps`                                                                                                       | componentes, tipos  | `src/index.ts:27-32` |
+| `createSessionReader`                                                                                                                                                                  | función             | `src/index.ts:33`    |
+| `sessionQueryKey`                                                                                                                                                                      | constante           | `src/index.ts:34`    |
+| `I18nProvider`, `messagesFor`                                                                                                                                                          | componente, función | `src/index.ts:35`    |
+| `catalogs`, `en`, `es`, `Messages`                                                                                                                                                     | constantes, tipo    | `src/index.ts:36`    |
+| `AUTH_BASE_PATH`, `authPaths`                                                                                                                                                          | constantes          | `src/index.ts:37`    |
+| `groupPermissionsByModule`                                                                                                                                                             | función             | `src/index.ts:38`    |
 
 Los exports de `package.json` son sólo `"."` y `"./package.json"` (`package.json:15-21`). No hay imports profundos (`@konnectere/auth-web/dist/...`).
 
@@ -46,16 +46,16 @@ Los exports de `package.json` son sólo `"."` y `"./package.json"` (`package.jso
 
 Fuente de la interfaz: `src/session/session-provider.tsx:10-25`. Defaults: `src/session/session-provider.tsx:93-102`.
 
-| Nombre                   | Tipo                          | Default                                              | Descripción                                                                                      | Fuente                                  |
-| ------------------------ | ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------- |
-| `children`               | `ReactNode`                   | (requerido)                                          | Árbol que recibe el contexto.                                                                     | `session-provider.tsx:11`               |
-| `client`                 | `AuthClient`                  | `createAuthClient(baseUrl ? { baseUrl } : {})`       | Cliente del BFF. Si se pasa, `baseUrl` se ignora.                                                 | `session-provider.tsx:12-13`, `:104-107` |
-| `baseUrl`                | `string`                      | `DEFAULT_AUTH_BASE_URL` (`/api/auth/v1`)             | Base del cliente por defecto. Se ignora si se pasa `client`.                                      | `session-provider.tsx:14`, `auth-client.ts:50` |
-| `refetchInterval`        | `number \| false`             | `300000` (5 min)                                     | Intervalo de re-lectura de `GET /session`. `false` lo desactiva.                                  | `session-provider.tsx:15-16`, `:97`, `:113` |
-| `refetchOnWindowFocus`   | `boolean`                     | `true`                                               | Re-lee la sesión al recuperar el foco.                                                            | `session-provider.tsx:17-18`, `:98`, `:114` |
-| `refreshSkewMs`          | `number`                      | `60000`                                              | Renueva (`POST /refresh`) esta cantidad de ms antes de `expiresAt`. `0` desactiva la renovación.   | `session-provider.tsx:19-20`, `:99`, `:64` |
-| `redirect`               | `(url: string) => void`       | `(url) => window.location.assign(url)`               | Navegación completa usada cuando `logout` recibe `endSessionUrl`.                                 | `session-provider.tsx:21-22`, `:100`, `:147` |
-| `onLoggedOut`            | `() => void`                  | `undefined`                                          | Se invoca tras un logout **sin** `endSessionUrl`.                                                 | `session-provider.tsx:23-24`, `:101`, `:150` |
+| Nombre                 | Tipo                    | Default                                        | Descripción                                                                                      | Fuente                                         |
+| ---------------------- | ----------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `children`             | `ReactNode`             | (requerido)                                    | Árbol que recibe el contexto.                                                                    | `session-provider.tsx:11`                      |
+| `client`               | `AuthClient`            | `createAuthClient(baseUrl ? { baseUrl } : {})` | Cliente del BFF. Si se pasa, `baseUrl` se ignora.                                                | `session-provider.tsx:12-13`, `:104-107`       |
+| `baseUrl`              | `string`                | `DEFAULT_AUTH_BASE_URL` (`/api/auth/v1`)       | Base del cliente por defecto. Se ignora si se pasa `client`.                                     | `session-provider.tsx:14`, `auth-client.ts:50` |
+| `refetchInterval`      | `number \| false`       | `300000` (5 min)                               | Intervalo de re-lectura de `GET /session`. `false` lo desactiva.                                 | `session-provider.tsx:15-16`, `:97`, `:113`    |
+| `refetchOnWindowFocus` | `boolean`               | `true`                                         | Re-lee la sesión al recuperar el foco.                                                           | `session-provider.tsx:17-18`, `:98`, `:114`    |
+| `refreshSkewMs`        | `number`                | `60000`                                        | Renueva (`POST /refresh`) esta cantidad de ms antes de `expiresAt`. `0` desactiva la renovación. | `session-provider.tsx:19-20`, `:99`, `:64`     |
+| `redirect`             | `(url: string) => void` | `(url) => window.location.assign(url)`         | Navegación completa usada cuando `logout` recibe `endSessionUrl`.                                | `session-provider.tsx:21-22`, `:100`, `:147`   |
+| `onLoggedOut`          | `() => void`            | `undefined`                                    | Se invoca tras un logout **sin** `endSessionUrl`.                                                | `session-provider.tsx:23-24`, `:101`, `:150`   |
 
 Valores fijos no configurables: `staleTime: 30_000` (`:115`) y `retry` (un reintento sólo para errores no-401, `:112`).
 
@@ -63,16 +63,16 @@ Valores fijos no configurables: `staleTime: 30_000` (`:115`) y `retry` (un reint
 
 Fuente: `src/session/session-context.ts:6-22`. Se obtiene con `useSession()`.
 
-| Nombre          | Tipo                                                                                         | Descripción                                                                                                             | Fuente                               |
-| --------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `status`        | `'loading' \| 'authenticated' \| 'anonymous'`                                               | `loading` mientras la primera lectura está pendiente; `anonymous` si no hay sesión **o si la lectura falló** (ver Limitaciones). | `session-context.ts:6`, `session-provider.tsx:46-49`, `:119` |
-| `session`       | `AuthSession \| null`                                                                        | Sesión actual o `null`.                                                                                                  | `session-context.ts:10`              |
-| `error`         | `unknown`                                                                                    | Último error no-401 al leer la sesión. `null` si no hubo.                                                               | `session-context.ts:11`, `session-provider.tsx:163` |
-| `refresh`       | `() => Promise<AuthSession \| null>`                                                         | Re-lee la sesión con `GET /session` (`fetchQuery`, `staleTime: 0`). **No** llama a `POST /refresh`.                    | `session-context.ts:13-14`, `session-provider.tsx:128-136` |
-| `logout`        | `() => Promise<void>`                                                                        | `POST /logout`. Ver [session-flow.md](./session-flow.md#logout).                                                         | `session-context.ts:15-16`, `session-provider.tsx:138-151` |
-| `hasPermission` | `(required: Permission \| readonly Permission[], mode?: PermissionMode) => boolean`          | Evalúa contra la sesión actual. Sin sesión devuelve `false`.                                                            | `session-context.ts:17-18`, `session-provider.tsx:153-157` |
-| `applySession`  | `(session: AuthSession \| null) => void`                                                     | Escribe la sesión en la caché sin ir al BFF.                                                                             | `session-context.ts:19-20`, `session-provider.tsx:121-124` |
-| `client`        | `AuthClient`                                                                                 | Cliente en uso (el de `client` o el creado por `baseUrl`).                                                               | `session-context.ts:21`              |
+| Nombre          | Tipo                                                                                | Descripción                                                                                                                                                    | Fuente                                                       |
+| --------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `status`        | `'loading' \| 'authenticated' \| 'anonymous' \| 'error'`                            | `loading` mientras la primera lectura está pendiente; `anonymous` si no hay sesión (401); `error` si la lectura falló con otra causa y no hay sesión conocida. | `session-context.ts:6`, `session-provider.tsx:46-49`, `:119` |
+| `session`       | `AuthSession \| null`                                                               | Sesión actual o `null`.                                                                                                                                        | `session-context.ts:10`                                      |
+| `error`         | `unknown`                                                                           | Último error no-401 al leer la sesión. `null` si no hubo.                                                                                                      | `session-context.ts:11`, `session-provider.tsx:163`          |
+| `refresh`       | `() => Promise<AuthSession \| null>`                                                | Re-lee la sesión con `GET /session` (`fetchQuery`, `staleTime: 0`). **No** llama a `POST /refresh`.                                                            | `session-context.ts:13-14`, `session-provider.tsx:128-136`   |
+| `logout`        | `() => Promise<void>`                                                               | `POST /logout`. Ver [session-flow.md](./session-flow.md#logout).                                                                                               | `session-context.ts:15-16`, `session-provider.tsx:138-151`   |
+| `hasPermission` | `(required: Permission \| readonly Permission[], mode?: PermissionMode) => boolean` | Evalúa contra la sesión actual. Sin sesión devuelve `false`.                                                                                                   | `session-context.ts:17-18`, `session-provider.tsx:153-157`   |
+| `applySession`  | `(session: AuthSession \| null) => void`                                            | Escribe la sesión en la caché sin ir al BFF.                                                                                                                   | `session-context.ts:19-20`, `session-provider.tsx:121-124`   |
+| `client`        | `AuthClient`                                                                        | Cliente en uso (el de `client` o el creado por `baseUrl`).                                                                                                     | `session-context.ts:21`                                      |
 
 ### Ejemplo
 
@@ -144,10 +144,10 @@ export function UserMenu() {
 
 **Parámetros**
 
-| Nombre     | Tipo                                    | Default | Descripción                                                                      | Fuente                          |
-| ---------- | --------------------------------------- | ------- | -------------------------------------------------------------------------------- | ------------------------------- |
-| `required` | `Permission \| readonly Permission[]`   | (requerido) | Permiso(s) con formato `<modulo>:<recurso>.<accion>` o `platform:admin`.     | `session-context.ts:34`         |
-| `mode`     | `'any' \| 'all'`                        | `'any'` | `any`: basta uno. `all`: deben estar todos. `platform:admin` concede todo.       | `session-context.ts:35`; contrato `permissions.d.ts` |
+| Nombre     | Tipo                                  | Default     | Descripción                                                                | Fuente                                               |
+| ---------- | ------------------------------------- | ----------- | -------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `required` | `Permission \| readonly Permission[]` | (requerido) | Permiso(s) con formato `<modulo>:<recurso>.<accion>` o `platform:admin`.   | `session-context.ts:34`                              |
+| `mode`     | `'any' \| 'all'`                      | `'any'`     | `any`: basta uno. `all`: deben estar todos. `platform:admin` concede todo. | `session-context.ts:35`; contrato `permissions.d.ts` |
 
 **Retorno**: `boolean`. Anónimo o cargando: `false`.
 
@@ -179,11 +179,11 @@ export function ContactActions() {
 
 ### Props (`RequireAuthProps`)
 
-| Nombre      | Tipo        | Default          | Descripción                                                         | Fuente                    |
-| ----------- | ----------- | ---------------- | ------------------------------------------------------------------- | ------------------------- |
-| `children`  | `ReactNode` | (requerido)      | Contenido protegido.                                                | `guards.tsx:10`           |
-| `fallback`  | `ReactNode` | `Spinner` centrado | Se muestra mientras `status === 'loading'`.                       | `guards.tsx:11-12`, `:24-28` |
-| `loginPath` | `string`    | `'/auth/login'`  | Ruta de login del host. Se concatena `?returnTo=` codificado.       | `guards.tsx:13-14`, `:18`, `:33-34` |
+| Nombre      | Tipo        | Default            | Descripción                                                   | Fuente                              |
+| ----------- | ----------- | ------------------ | ------------------------------------------------------------- | ----------------------------------- |
+| `children`  | `ReactNode` | (requerido)        | Contenido protegido.                                          | `guards.tsx:10`                     |
+| `fallback`  | `ReactNode` | `Spinner` centrado | Se muestra mientras `status === 'loading'`.                   | `guards.tsx:11-12`, `:24-28`        |
+| `loginPath` | `string`    | `'/auth/login'`    | Ruta de login del host. Se concatena `?returnTo=` codificado. | `guards.tsx:13-14`, `:18`, `:33-34` |
 
 El `returnTo` es `pathname + search + hash` de la ubicación actual (`guards.tsx:33`).
 
@@ -219,12 +219,12 @@ export const router = createBrowserRouter([
 
 ### Props (`RequirePermissionProps`)
 
-| Nombre       | Tipo                                   | Default              | Descripción                                                 | Fuente                     |
-| ------------ | -------------------------------------- | -------------------- | ----------------------------------------------------------- | -------------------------- |
-| `permission` | `Permission \| readonly Permission[]`  | (requerido)          | Permiso(s) exigidos.                                        | `guards.tsx:40`            |
-| `mode`       | `'any' \| 'all'`                       | `'any'` (evaluador)  | Igual que `usePermission`.                                  | `guards.tsx:41`, `:53`     |
-| `children`   | `ReactNode`                            | (requerido)          | Contenido permitido.                                        | `guards.tsx:42`            |
-| `forbidden`  | `ReactNode`                            | `ErrorState` con `t.guard.forbiddenTitle` / `forbiddenDescription` | Qué mostrar sin permiso.        | `guards.tsx:43-44`, `:60-62` |
+| Nombre       | Tipo                                  | Default                                                            | Descripción                | Fuente                       |
+| ------------ | ------------------------------------- | ------------------------------------------------------------------ | -------------------------- | ---------------------------- |
+| `permission` | `Permission \| readonly Permission[]` | (requerido)                                                        | Permiso(s) exigidos.       | `guards.tsx:40`              |
+| `mode`       | `'any' \| 'all'`                      | `'any'` (evaluador)                                                | Igual que `usePermission`. | `guards.tsx:41`, `:53`       |
+| `children`   | `ReactNode`                           | (requerido)                                                        | Contenido permitido.       | `guards.tsx:42`              |
+| `forbidden`  | `ReactNode`                           | `ErrorState` con `t.guard.forbiddenTitle` / `forbiddenDescription` | Qué mostrar sin permiso.   | `guards.tsx:43-44`, `:60-62` |
 
 ### Ejemplo
 
@@ -255,11 +255,11 @@ export function UsersAdminScreen() {
 
 **Retorno**: `SessionReader` con:
 
-| Método      | Firma                                                                  | Comportamiento                                                                         | Fuente                       |
-| ----------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------- |
-| `current`   | `() => Session \| null`                                                 | Lee la caché; `null` si no hay dato.                                                     | `session-reader.ts:8-9`      |
-| `can`       | `(required, mode?) => boolean`                                          | `hasPermission` del contrato sobre la sesión cacheada; `false` sin sesión.               | `session-reader.ts:13-16`    |
-| `subscribe` | `(listener) => () => void`                                              | Notifica sólo cuando cambia la sesión (`updated` o `removed` en la caché).                | `session-reader.ts:17-27`    |
+| Método      | Firma                          | Comportamiento                                                             | Fuente                    |
+| ----------- | ------------------------------ | -------------------------------------------------------------------------- | ------------------------- |
+| `current`   | `() => Session \| null`        | Lee la caché; `null` si no hay dato.                                       | `session-reader.ts:8-9`   |
+| `can`       | `(required, mode?) => boolean` | `hasPermission` del contrato sobre la sesión cacheada; `false` sin sesión. | `session-reader.ts:13-16` |
+| `subscribe` | `(listener) => () => void`     | Notifica sólo cuando cambia la sesión (`updated` o `removed` en la caché). | `session-reader.ts:17-27` |
 
 ### Ejemplo
 
@@ -317,27 +317,27 @@ export function useReloadSession(): () => Promise<void> {
 
 ### Opciones (`CreateAuthClientOptions`)
 
-| Nombre    | Tipo         | Default                                            | Descripción                                                                  | Fuente                         |
-| --------- | ------------ | -------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------ |
-| `baseUrl` | `string`     | `DEFAULT_AUTH_BASE_URL` (`/api/auth/v1`)           | Base del cliente. **Se ignora si se pasa `http`.**                            | `auth-client.ts:33-35`, `:50`  |
-| `http`    | `HttpClient` | `createFetchHttpClient({ baseUrl })` (contrato)    | Cliente HTTP, por ejemplo `ctx.http` del `ModuleContext`.                     | `auth-client.ts:36-37`, `:49-50` |
+| Nombre    | Tipo         | Default                                         | Descripción                                               | Fuente                           |
+| --------- | ------------ | ----------------------------------------------- | --------------------------------------------------------- | -------------------------------- |
+| `baseUrl` | `string`     | `DEFAULT_AUTH_BASE_URL` (`/api/auth/v1`)        | Base del cliente. **Se ignora si se pasa `http`.**        | `auth-client.ts:33-35`, `:50`    |
+| `http`    | `HttpClient` | `createFetchHttpClient({ baseUrl })` (contrato) | Cliente HTTP, por ejemplo `ctx.http` del `ModuleContext`. | `auth-client.ts:36-37`, `:49-50` |
 
 ### Endpoints que llama el cliente
 
 Todas las rutas son relativas a `baseUrl`. Fuente: `src/api/auth-client.ts:55-77`.
 
-| Método del cliente       | HTTP                                  | Cuerpo / query                                          | Fuente                |
-| ------------------------ | ------------------------------------- | ------------------------------------------------------- | --------------------- |
-| `providers()`            | `GET /providers`                      | —; devuelve `providers` del cuerpo                      | `auth-client.ts:55-58` |
-| `loginUrl(id, returnTo?)`| (no hace request; devuelve URL)        | `${base}/login/${encodeURIComponent(id)}` + `?returnTo=` | `auth-client.ts:59-62` |
-| `loginLocal(input)`      | `POST /login/local`                   | `LocalLoginInput`                                        | `auth-client.ts:63`   |
-| `forgotPassword(input)`  | `POST /password/forgot`               | `ForgotPasswordInput`; devuelve `void`                   | `auth-client.ts:64-66` |
-| `resetPassword(input)`   | `POST /password/reset`                | `ResetPasswordInput`; devuelve `void`                    | `auth-client.ts:67-69` |
-| `session()`              | `GET /session`                        | —; lanza `ProblemError` 401 si no hay sesión             | `auth-client.ts:70`   |
-| `refresh()`              | `POST /refresh`                       | —                                                        | `auth-client.ts:71`   |
-| `refreshPermissions()`   | `POST /session/permissions/refresh`   | —                                                        | `auth-client.ts:72`   |
-| `logout()`               | `POST /logout`                        | —; devuelve `LogoutResult`                               | `auth-client.ts:73`   |
-| `loginEvents(query?)`    | `GET /me/login-events`                | query `limit`, `cursor` (ambos opcionales)               | `auth-client.ts:74-77` |
+| Método del cliente        | HTTP                                | Cuerpo / query                                           | Fuente                 |
+| ------------------------- | ----------------------------------- | -------------------------------------------------------- | ---------------------- |
+| `providers()`             | `GET /providers`                    | —; devuelve `providers` del cuerpo                       | `auth-client.ts:55-58` |
+| `loginUrl(id, returnTo?)` | (no hace request; devuelve URL)     | `${base}/login/${encodeURIComponent(id)}` + `?returnTo=` | `auth-client.ts:59-62` |
+| `loginLocal(input)`       | `POST /login/local`                 | `LocalLoginInput`                                        | `auth-client.ts:63`    |
+| `forgotPassword(input)`   | `POST /password/forgot`             | `ForgotPasswordInput`; devuelve `void`                   | `auth-client.ts:64-66` |
+| `resetPassword(input)`    | `POST /password/reset`              | `ResetPasswordInput`; devuelve `void`                    | `auth-client.ts:67-69` |
+| `session()`               | `GET /session`                      | —; lanza `ProblemError` 401 si no hay sesión             | `auth-client.ts:70`    |
+| `refresh()`               | `POST /refresh`                     | —                                                        | `auth-client.ts:71`    |
+| `refreshPermissions()`    | `POST /session/permissions/refresh` | —                                                        | `auth-client.ts:72`    |
+| `logout()`                | `POST /logout`                      | —; devuelve `LogoutResult`                               | `auth-client.ts:73`    |
+| `loginEvents(query?)`     | `GET /me/login-events`              | query `limit`, `cursor` (ambos opcionales)               | `auth-client.ts:74-77` |
 
 `baseUrl` (propiedad de solo lectura) es `http.baseUrl`. `loginUrl` quita las barras finales de la base (`auth-client.ts:40-45`).
 
@@ -389,18 +389,18 @@ Ejemplo: ver `createAuthClient` arriba.
 
 ### Contenido del manifest
 
-| Campo        | Valor                                                                                      | Fuente                    |
-| ------------ | ------------------------------------------------------------------------------------------ | ------------------------- |
-| `id`         | `'auth'`                                                                                   | `module.tsx:21`           |
-| `displayName`| `'Autenticación'`                                                                          | `module.tsx:22`           |
-| `version`    | `__AUTH_WEB_VERSION__` (versión del paquete, inyectada en build)                            | `module.tsx:23`, `vite.config.ts:20` |
-| `basePath`   | `'/auth'` (`AUTH_BASE_PATH`)                                                                | `module.tsx:24`, `lib/paths.ts:2` |
-| `navigation` | Grupo "Mi cuenta" (`user`, orden 900) con hijos Perfil (`/auth/profile`) y Seguridad (`/auth/security`) | `module.tsx:25-49`        |
-| `routes.public` | `login`, `forgot-password`, `reset-password`, `logged-out`                              | `module.tsx:51-56`        |
-| `routes.private`| `profile`, `security`, ambas envueltas en `RequireAuth`                                  | `module.tsx:57-74`        |
-| `init(ctx)`  | `setModuleHttp(ctx.http)` y `setLocale(ctx.i18n?.locale)`                                    | `module.tsx:76-79`        |
+| Campo            | Valor                                                                                                   | Fuente                               |
+| ---------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `id`             | `'auth'`                                                                                                | `module.tsx:21`                      |
+| `displayName`    | `'Autenticación'`                                                                                       | `module.tsx:22`                      |
+| `version`        | `__AUTH_WEB_VERSION__` (versión del paquete, inyectada en build)                                        | `module.tsx:23`, `vite.config.ts:20` |
+| `basePath`       | `'/auth'` (`AUTH_BASE_PATH`)                                                                            | `module.tsx:24`, `lib/paths.ts:2`    |
+| `navigation`     | Grupo "Mi cuenta" (`user`, orden 900) con hijos Perfil (`/auth/profile`) y Seguridad (`/auth/security`) | `module.tsx:25-49`                   |
+| `routes.public`  | `login`, `forgot-password`, `reset-password`, `logged-out`                                              | `module.tsx:51-56`                   |
+| `routes.private` | `profile`, `security`, ambas envueltas en `RequireAuth`                                                 | `module.tsx:57-74`                   |
+| `init(ctx)`      | `setModuleHttp(ctx.http)` y `setLocale(ctx.i18n?.locale)`                                               | `module.tsx:76-79`                   |
 
-Las rutas son relativas a `basePath`. Las etiquetas de navegación salen de `messagesFor('es')` fijado al cargar el módulo (`module.tsx:13`): ver Limitaciones.
+Las rutas son relativas a `basePath`. Las etiquetas de navegación nacen en español y `init(ctx)` las recalcula con `ctx.i18n.locale`.
 
 ### Ejemplo
 
@@ -426,10 +426,10 @@ export const authNavigation = authModule.navigation;
 
 **Dónde**: host, opcional. Sin provider, `useMessages()` usa el locale global que fija `init(ctx)` (`i18n.tsx:9-11`, `:26-28`).
 
-| Prop       | Tipo        | Default | Descripción                                                                  | Fuente           |
-| ---------- | ----------- | ------- | ---------------------------------------------------------------------------- | ---------------- |
-| `locale`   | `string`    | (requerido) | Locale; `es-PY` cae en `es`, cualquier locale sin catálogo cae en `es`.  | `i18n.tsx:21`, `:14-17` |
-| `children` | `ReactNode` | (requerido) | Subárbol.                                                                    | `i18n.tsx:21`    |
+| Prop       | Tipo        | Default     | Descripción                                                             | Fuente                  |
+| ---------- | ----------- | ----------- | ----------------------------------------------------------------------- | ----------------------- |
+| `locale`   | `string`    | (requerido) | Locale; `es-PY` cae en `es`, cualquier locale sin catálogo cae en `es`. | `i18n.tsx:21`, `:14-17` |
+| `children` | `ReactNode` | (requerido) | Subárbol.                                                               | `i18n.tsx:21`           |
 
 ### Ejemplo
 
@@ -464,6 +464,7 @@ export const loginTitleFr: string = messagesFor('fr').login.title; // cae en 'es
 ## catalogs, en, es y Messages
 
 **Qué son**:
+
 - `es`: catálogo español, por defecto (`src/i18n/messages.ts:1-95`).
 - `en`: catálogo inglés (`src/i18n/messages.ts:99-189`).
 - `catalogs: Record<string, Messages>` = `{ es, en }` (`messages.ts:191`).
@@ -490,6 +491,7 @@ export function forgotSubmitLabel(messages: Messages): string {
 ## AUTH_BASE_PATH y authPaths
 
 **Qué son** (`src/lib/paths.ts:2-11`):
+
 - `AUTH_BASE_PATH = '/auth'`.
 - `authPaths`: `login` (`/auth/login`), `forgotPassword`, `resetPassword`, `loggedOut`, `profile`, `security`.
 
@@ -545,26 +547,26 @@ export function PermissionSummary() {
 
 Todos se exportan con `export type` desde `src/index.ts`. Definiciones: `src/api/types.ts` (salvo `SessionState`, `SessionStatus` y los props, en sus archivos).
 
-| Tipo                        | Campos (resumen)                                                                                                     | Fuente                                  |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `AuthSession`               | `Session` del contrato + `avatarUrl?: string`. `Session`: `userId`, `provider`, `authMethod` (`'oidc' \| 'local'`), `username`, `email?`, `displayName?`, `avatarUrl?`, `roles`, `permissions`, `expiresAt` (epoch ms). | `types.ts:3-4`; contrato `session.d.ts` |
-| `AuthProvider`              | `id`, `type` (`'oidc' \| 'local'`), `displayName`, `icon?`, `flow` (`'redirect' \| 'credentials'`)                  | `types.ts:6-13`                         |
-| `LocalLoginInput`           | `identifier`, `password`, `provider?`, `returnTo?`                                                                    | `types.ts:15-20`                        |
-| `LocalLoginResult`          | `session: AuthSession`, `returnTo?`                                                                                   | `types.ts:22-25`                        |
-| `ForgotPasswordInput`       | `identifier`, `provider?`                                                                                             | `types.ts:27-30`                        |
-| `ResetPasswordInput`        | `token`, `password`, `provider?`                                                                                      | `types.ts:32-36`                        |
-| `LogoutResult`              | `endSessionUrl: string \| null`                                                                                       | `types.ts:38-40`                        |
-| `LoginEvent`                | `id`, `type`, `createdAt` (string ISO); `provider`, `method`, `ip`, `userAgent`: `string \| null`                    | `types.ts:42-50`                        |
-| `LoginEventsPage`           | `items: LoginEvent[]`, `nextCursor: string \| null`                                                                  | `types.ts:52-55`                        |
-| `LoginEventsQuery`          | `limit?`, `cursor?`                                                                                                   | `types.ts:57-60`                        |
-| `SessionStatus`             | `'loading' \| 'authenticated' \| 'anonymous'`                                                                         | `session-context.ts:6`                  |
-| `SessionState`              | Ver la tabla de `useSession`                                                                                          | `session-context.ts:8-22`               |
-| `SessionProviderProps`      | Ver la tabla de `SessionProvider`                                                                                     | `session-provider.tsx:10-25`            |
-| `RequireAuthProps`          | Ver `RequireAuth`                                                                                                     | `guards.tsx:9-15`                       |
-| `RequirePermissionProps`    | Ver `RequirePermission`                                                                                               | `guards.tsx:39-45`                      |
-| `CreateAuthClientOptions`   | Ver `createAuthClient`                                                                                                | `auth-client.ts:33-38`                  |
-| `AuthClient`                | Ver `createAuthClient`                                                                                                | `auth-client.ts:16-31`                  |
-| `Messages`                  | `typeof es`                                                                                                           | `i18n/messages.ts:97`                   |
+| Tipo                      | Campos (resumen)                                                                                                                                                                                                        | Fuente                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `AuthSession`             | `Session` del contrato + `avatarUrl?: string`. `Session`: `userId`, `provider`, `authMethod` (`'oidc' \| 'local'`), `username`, `email?`, `displayName?`, `avatarUrl?`, `roles`, `permissions`, `expiresAt` (epoch ms). | `types.ts:3-4`; contrato `session.d.ts` |
+| `AuthProvider`            | `id`, `type` (`'oidc' \| 'local'`), `displayName`, `icon?`, `flow` (`'redirect' \| 'credentials'`)                                                                                                                      | `types.ts:6-13`                         |
+| `LocalLoginInput`         | `identifier`, `password`, `provider?`, `returnTo?`                                                                                                                                                                      | `types.ts:15-20`                        |
+| `LocalLoginResult`        | `session: AuthSession`, `returnTo?`                                                                                                                                                                                     | `types.ts:22-25`                        |
+| `ForgotPasswordInput`     | `identifier`, `provider?`                                                                                                                                                                                               | `types.ts:27-30`                        |
+| `ResetPasswordInput`      | `token`, `password`, `provider?`                                                                                                                                                                                        | `types.ts:32-36`                        |
+| `LogoutResult`            | `endSessionUrl: string \| null`                                                                                                                                                                                         | `types.ts:38-40`                        |
+| `LoginEvent`              | `id`, `type`, `createdAt` (string ISO); `provider`, `method`, `ip`, `userAgent`: `string \| null`                                                                                                                       | `types.ts:42-50`                        |
+| `LoginEventsPage`         | `items: LoginEvent[]`, `nextCursor: string \| null`                                                                                                                                                                     | `types.ts:52-55`                        |
+| `LoginEventsQuery`        | `limit?`, `cursor?`                                                                                                                                                                                                     | `types.ts:57-60`                        |
+| `SessionStatus`           | `'loading' \| 'authenticated' \| 'anonymous' \| 'error'`                                                                                                                                                                | `session-context.ts:6`                  |
+| `SessionState`            | Ver la tabla de `useSession`                                                                                                                                                                                            | `session-context.ts:8-22`               |
+| `SessionProviderProps`    | Ver la tabla de `SessionProvider`                                                                                                                                                                                       | `session-provider.tsx:10-25`            |
+| `RequireAuthProps`        | Ver `RequireAuth`                                                                                                                                                                                                       | `guards.tsx:9-15`                       |
+| `RequirePermissionProps`  | Ver `RequirePermission`                                                                                                                                                                                                 | `guards.tsx:39-45`                      |
+| `CreateAuthClientOptions` | Ver `createAuthClient`                                                                                                                                                                                                  | `auth-client.ts:33-38`                  |
+| `AuthClient`              | Ver `createAuthClient`                                                                                                                                                                                                  | `auth-client.ts:16-31`                  |
+| `Messages`                | `typeof es`                                                                                                                                                                                                             | `i18n/messages.ts:97`                   |
 
 ### Ejemplo
 
@@ -592,27 +594,27 @@ Fuentes: `src/pages/login-page.tsx:166`, `forgot-password-page.tsx:22`, `reset-p
 
 No están en `src/index.ts` y el `exports` del paquete no permite importarlos por ruta profunda. No los usen desde el host:
 
-| Helper                                   | Qué hace                                                                                  | Fuente                         |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------ |
-| `safeReturnTo(value, fallback = '/')`    | Acepta rutas relativas (`/x`) o URLs del mismo origen. Otra cosa cae en `fallback`.       | `src/lib/return-to.ts:5-15`    |
-| `problemStatus(error)`                   | `error.status` si es `ProblemError`; si no, `undefined`.                                  | `src/lib/problem.ts:3-5`       |
-| `fieldErrorsFromProblem(error, field)`   | Extrae `errors` (por campo) de un problem+json; si no hay, asigna `detail` a `field`.      | `src/lib/problem.ts:11-29`     |
-| `setModuleHttp`, `getDefaultAuthClient`  | Guardan `ctx.http` y devuelven un cliente con él. Sólo los usa `module.test.tsx`.           | `src/api/default-client.ts:8-17` |
-| `setLocale`, `DEFAULT_LOCALE`, `useMessages`, `currentLocaleTag` | Locale global y hooks internos.                                | `src/i18n/i18n.tsx`            |
-| `sessionQueryKey` (exportada), `providersQueryKey`, `loginEventsQueryKey` | Las dos últimas son internas.                                  | `src/session/keys.ts:1-3`      |
+| Helper                                                                    | Qué hace                                                                              | Fuente                           |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------- |
+| `safeReturnTo(value, fallback = '/')`                                     | Acepta rutas relativas (`/x`) o URLs del mismo origen. Otra cosa cae en `fallback`.   | `src/lib/return-to.ts:5-15`      |
+| `problemStatus(error)`                                                    | `error.status` si es `ProblemError`; si no, `undefined`.                              | `src/lib/problem.ts:3-5`         |
+| `fieldErrorsFromProblem(error, field)`                                    | Extrae `errors` (por campo) de un problem+json; si no hay, asigna `detail` a `field`. | `src/lib/problem.ts:11-29`       |
+| `setModuleHttp`, `getDefaultAuthClient`                                   | Guardan `ctx.http` y devuelven un cliente con él. Sólo los usa `module.test.tsx`.     | `src/api/default-client.ts:8-17` |
+| `setLocale`, `DEFAULT_LOCALE`, `useMessages`, `currentLocaleTag`          | Locale global y hooks internos.                                                       | `src/i18n/i18n.tsx`              |
+| `sessionQueryKey` (exportada), `providersQueryKey`, `loginEventsQueryKey` | Las dos últimas son internas.                                                         | `src/session/keys.ts:1-3`        |
 
 ---
 
 ## Limitaciones conocidas
 
-1. **Etiquetas de navegación fijas en español.** `src/module.tsx:13` llama `messagesFor('es')` al cargar el módulo; `init(ctx)` (`module.tsx:76-79`) fija el locale global pero no recalcula `navigation`. Con `ctx.i18n.locale = 'en'` las etiquetas "Mi cuenta", "Perfil" y "Seguridad" siguen en español. Las páginas sí cambian de idioma.
+1. **Etiquetas de navegación (resuelto).** `navigation` nace en español y `init(ctx)` la recalcula con `ctx.i18n.locale`, así que "Mi cuenta", "Perfil" y "Seguridad" siguen el locale del host. Un host que lea `authModule.navigation` antes de ejecutar `init` ve las etiquetas en español.
 2. **`ctx.http` no lo usa la sesión.** `init` guarda `ctx.http` sólo para `getDefaultAuthClient()` (`default-client.ts`), y ese getter no lo llama código de producción (sólo `module.test.tsx`). `SessionProvider` y las páginas usan el cliente de `client` o de `baseUrl` (por defecto `/api/auth/v1`). Si el host pasa otro `baseUrl` en `ctx.http`, la sesión y las páginas **no** lo heredan. Hay que configurar `baseUrl` (o `client`) en `SessionProvider` explícitamente.
-3. **Error de servidor en la carga inicial = anónimo.** `session-provider.tsx:119` deriva `status` como `anonymous` cuando la lectura falla (no-401). Un 5xx o una caída de red en el arranque hace que `RequireAuth` redirija al login aunque el usuario tenga sesión. El error queda disponible en `error`. Los tests (`session.test.tsx:56`) lo fijan como comportamiento esperado.
-4. **`refresh()` no renueva el token.** Vuelve a leer `GET /session`. La renovación `POST /refresh` sólo la hace el timer interno (`session-provider.tsx:68`). No hay forma de dispararla desde el contexto.
+3. **Error de servidor en la carga inicial (resuelto).** Si `GET /session` falla con algo distinto de 401 y no hay sesión previa, `status` es `'error'` (no `anonymous`) y `error` tiene el valor. `RequireAuth` no redirige: muestra un `ErrorState` con reintento (`refresh()`) o `errorFallback`. Si ya había sesión en caché, un refetch fallido la conserva.
+4. **`refresh()` no renueva el token.** Es una re-lectura de `GET /session` (el BFF desliza el vencimiento al leerla), no `POST /refresh`; el nombre se mantiene por compatibilidad y el JSDoc lo aclara. La renovación explícita está en `client.refresh()` y la hace el timer interno antes de `expiresAt`.
 5. **`logout` puede rechazar.** Un error no-401 de `POST /logout` se propaga (`session-provider.tsx:142-144`). No hay mensaje de error en el contexto para ese caso; el llamador debe capturarlo.
 6. **Configuración fija.** `staleTime` (30 s) y la política de reintentos (`retry`, un reintento para errores no-401) no son props (`session-provider.tsx:112`, `:115`).
 7. **`returnTo` sin validar en las URLs del BFF.** `loginUrl` y `loginLocal` envían `returnTo` tal cual. La normalización (`safeReturnTo`) se aplica sólo al navegar dentro de la app (`login-page.tsx:69`, `:171`). La validación del destino del lado del servidor no está en este repo.
-8. **`forgotPassword` no envía `provider`.** `ForgotPasswordInput` lo admite, pero `ForgotPasswordPage` sólo envía `identifier` (`forgot-password-page.tsx:37`).
+8. **`forgotPassword` no envía `provider`.** `ForgotPasswordInput` lo admite, pero `ForgotPasswordPage` sólo envía `identifier`. Verificado contra auth-bff: `provider` es opcional en `POST /password/forgot` y, sin él, usa el primer proveedor local registrado. Con un único proveedor local no hay diferencia; con varios, el reset iría al primero.
 9. **Callback OIDC fuera de este repo.** El redirect a `/api/auth/v1/login/<id>` y el regreso al cliente los implementa el BFF. Este repo sólo lee `returnTo` (ya normalizado) y el parámetro `error` de la URL de login (`login-page.tsx:184`). El formato exacto de `error` y el flujo de callback no se documentan aquí.
 10. **Sin tipos para `LoginPage` props.** Los componentes de página no son públicos; no hay API estable para ellos.
 11. **`build:remote` no entra en el paquete npm.** `package.json` sólo publica `dist` (`package.json:22-26`). El build de Module Federation (`dist-remote/`) no se distribuye; ver [implementacion.md](./implementacion.md#module-federation-opcional).
