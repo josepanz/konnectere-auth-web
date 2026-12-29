@@ -1,6 +1,6 @@
 # Implementación paso a paso
 
-Guía para integrar `@josepanz/konnectere-auth-web` (versión `1.1.0`, según `package.json:3`) en una aplicación host desde cero. Los ejemplos de código se compilan con TypeScript contra el fuente del paquete (ver [README.md](./README.md#verificación-de-los-ejemplos)).
+Guía para integrar `@konnectere/konnectere-auth-web` (versión `1.1.0`, según `package.json:3`) en una aplicación host desde cero. Los ejemplos de código se compilan con TypeScript contra el fuente del paquete (ver [README.md](./README.md#verificación-de-los-ejemplos)).
 
 Antes de empezar, leer [referencia.md](./referencia.md) para la API y [session-flow.md](./session-flow.md) para el flujo de sesión.
 
@@ -24,12 +24,12 @@ Dependencias propias del paquete: `zod` y `@hookform/resolvers` (`package.json:6
 
 ## 1. Configurar el registro privado
 
-El paquete está publicado en GitHub Packages bajo el scope `@josepanz`. Fuente del procedimiento: `CONTRIBUTING.md:36-52` y `README.md:17-22`.
+El paquete está publicado en GitHub Packages bajo el scope `@konnectere`. Fuente del procedimiento: `CONTRIBUTING.md:36-52` y `README.md:17-22`.
 
 1. En el `.npmrc` del proyecto consumidor, declarar sólo el registry:
 
    ```ini
-   @josepanz:registry=https://npm.pkg.github.com
+   @konnectere:registry=https://npm.pkg.github.com
    ```
 
 2. El token de lectura de paquetes **no** va en el `.npmrc`. Se pasa por variable de entorno, con el nombre de la clave de pnpm:
@@ -51,13 +51,13 @@ El token necesita permiso `read:packages`.
 
 ## 2. Instalar con alias de importación
 
-El paquete se instala con un **alias**: en el proyecto se importa como `@konnectere/auth-web`, pero el paquete real es `@josepanz/konnectere-auth-web`. El patrón es el mismo que usa el repo para sus herramientas (`package.json:64-80`, por ejemplo `"@konnectere/eslint-config": "npm:@josepanz/konnectere-eslint-config@^1.5.0"`).
+El paquete se instala con un **alias**: en el proyecto se importa como `@konnectere/auth-web`, pero el paquete real es `@konnectere/konnectere-auth-web`. El patrón es el mismo que usa el repo para sus herramientas (`package.json:64-80`, por ejemplo `"@konnectere/eslint-config": "npm:@konnectere/konnectere-eslint-config@^1.5.0"`).
 
 Comando (pnpm):
 
 ```bash
-pnpm add "@konnectere/auth-web@npm:@josepanz/konnectere-auth-web@^1.1.0"
-pnpm add "@konnectere/contracts@npm:@josepanz/konnectere-contracts@^1.5.0" "@konnectere/ui@npm:@josepanz/konnectere-ui@^1.1.0"
+pnpm add "@konnectere/auth-web@npm:@konnectere/konnectere-auth-web@^1.1.0"
+pnpm add "@konnectere/contracts@npm:@konnectere/konnectere-contracts@^1.5.0" "@konnectere/ui@npm:@konnectere/konnectere-ui@^1.1.0"
 pnpm add react@^19.2.0 react-dom@^19.2.0 react-router@^8.5.0 @tanstack/react-query@^5.0.0 @tanstack/react-table@^9.3.0 react-hook-form@^7.60.0
 ```
 
@@ -66,9 +66,9 @@ Entradas equivalentes en `package.json` del host (sección `dependencies`, como 
 ```json
 {
   "dependencies": {
-    "@konnectere/auth-web": "npm:@josepanz/konnectere-auth-web@^1.1.0",
-    "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@^1.5.0",
-    "@konnectere/ui": "npm:@josepanz/konnectere-ui@^1.1.0",
+    "@konnectere/auth-web": "npm:@konnectere/konnectere-auth-web@^1.1.0",
+    "@konnectere/contracts": "npm:@konnectere/konnectere-contracts@^1.5.0",
+    "@konnectere/ui": "npm:@konnectere/konnectere-ui@^1.1.0",
     "@tanstack/react-query": "^5.0.0",
     "@tanstack/react-table": "^9.3.0",
     "react": "^19.2.0",
