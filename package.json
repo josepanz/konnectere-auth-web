@@ -1,5 +1,5 @@
 {
-  "name": "@josepanz/konnectere-auth-web",
+  "name": "@konnectere/konnectere-auth-web",
   "version": "1.1.0",
   "description": "konnectere: micro frontend de autenticación y runtime de sesión",
   "license": "MIT",
@@ -30,7 +30,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/josepanz/konnectere-auth-web.git"
+    "url": "git+https://github.com/konnectere/konnectere-auth-web.git"
   },
   "scripts": {
     "dev": "vite --config vite.dev.config.ts",
@@ -63,12 +63,12 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@konnectere/commitlint-config": "npm:@josepanz/konnectere-commitlint-config@^1.5.0",
-    "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@^1.15.0",
-    "@konnectere/eslint-config": "npm:@josepanz/konnectere-eslint-config@^1.5.0",
-    "@konnectere/prettier-config": "npm:@josepanz/konnectere-prettier-config@^1.5.0",
-    "@konnectere/tsconfig": "npm:@josepanz/konnectere-tsconfig@^1.5.0",
-    "@konnectere/ui": "npm:@josepanz/konnectere-ui@^1.1.0",
+    "@konnectere/commitlint-config": "npm:@konnectere/konnectere-commitlint-config@^1.5.0",
+    "@konnectere/contracts": "npm:@konnectere/konnectere-contracts@^1.15.0",
+    "@konnectere/eslint-config": "npm:@konnectere/konnectere-eslint-config@^1.5.0",
+    "@konnectere/prettier-config": "npm:@konnectere/konnectere-prettier-config@^1.5.0",
+    "@konnectere/tsconfig": "npm:@konnectere/konnectere-tsconfig@^1.5.0",
+    "@konnectere/ui": "npm:@konnectere/konnectere-ui@^1.1.0",
     "@module-federation/vite": "1.26.0",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/exec": "^7.1.0",
