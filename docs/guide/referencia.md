@@ -1,6 +1,6 @@
 # Referencia de la API pública
 
-Referencia de cada export de `@josepanz/konnectere-auth-web` (versión `1.1.0`, según `package.json`).
+Referencia de cada export de `@konnectere/konnectere-auth-web` (versión `1.1.0`, según `package.json`).
 
 En los consumidores el paquete se importa con el alias `@konnectere/auth-web` (ver [implementacion.md](./implementacion.md)). Todos los ejemplos usan ese alias.
 
@@ -576,4 +576,4 @@ No están en `src/index.ts` y el `exports` del paquete no permite importarlos po
 9. **Callback OIDC fuera de este repo.** El redirect a `/api/auth/v1/login/<id>` y el regreso al cliente los implementa el BFF. Este repo sólo lee `returnTo` (ya normalizado) y el parámetro `error` de la URL de login (`login-page.tsx:184`). El formato exacto de `error` y el flujo de callback no se documentan aquí.
 10. **Sin tipos para `LoginPage` props.** Los componentes de página no son públicos; no hay API estable para ellos.
 11. **`build:remote` no entra en el paquete npm.** `package.json` sólo publica `dist` (`package.json:22-26`). El build de Module Federation (`dist-remote/`) no se distribuye; ver [implementacion.md](./implementacion.md#module-federation-opcional).
-12. **Versión en el shell.** El shell declara `@josepanz/konnectere-auth-web@1.0.4-beta.1` (`konnectere-shell/package.json:40`), no `1.0.4`. Verifiquen qué versión usan antes de contar con un comportamiento.
+12. **Versión en el shell.** El shell declara `@konnectere/konnectere-auth-web@1.0.4-beta.1` (`konnectere-shell/package.json:40`), no `1.0.4`. Verifiquen qué versión usan antes de contar con un comportamiento.
