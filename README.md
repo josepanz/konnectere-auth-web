@@ -2,37 +2,37 @@
 
 > Guía técnica (referencia, implementación, troubleshooting y diagramas): [docs/guide/README.md](docs/guide/README.md)
 
-[![CI](https://github.com/josepanz/konnectere-auth-web/actions/workflows/ci.yml/badge.svg)](https://github.com/josepanz/konnectere-auth-web/actions/workflows/ci.yml)
-[![Release](https://github.com/josepanz/konnectere-auth-web/actions/workflows/release.yml/badge.svg)](https://github.com/josepanz/konnectere-auth-web/actions/workflows/release.yml)
+[![CI](https://github.com/konnectere/konnectere-auth-web/actions/workflows/ci.yml/badge.svg)](https://github.com/konnectere/konnectere-auth-web/actions/workflows/ci.yml)
+[![Release](https://github.com/konnectere/konnectere-auth-web/actions/workflows/release.yml/badge.svg)](https://github.com/konnectere/konnectere-auth-web/actions/workflows/release.yml)
 ![node](https://img.shields.io/badge/node-%3E%3D24-339933)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 > **English (short):** authentication micro frontend of the Konnectere platform. It ships (1) a **session runtime**
 > (typed BFF client, `SessionProvider`, `useSession`, route guards, `SessionReader`) used by the shell and (2) a
 > `KonnectereModule` manifest with login, password recovery, profile and security screens. Private package published
-> to GitHub Packages as `@josepanz/konnectere-auth-web`, consumed through the pnpm alias `@konnectere/auth-web`.
+> to GitHub Packages as `@konnectere/konnectere-auth-web`, consumed through the pnpm alias `@konnectere/auth-web`.
 
-MFE de autenticación de **Konnectere** (sesión y pantallas de acceso). Habla con [`konnectere-auth-bff`](https://github.com/josepanz/konnectere-auth-bff)
+MFE de autenticación de **Konnectere** (sesión y pantallas de acceso). Habla con [`konnectere-auth-bff`](https://github.com/konnectere/konnectere-auth-bff)
 (`/api/auth/v1`): el token nunca llega al navegador, la sesión viaja en cookie httpOnly `<prefijo>_sid` y las mutaciones
 llevan `X-CSRF-Token` (cookie `__Host-<prefijo>_csrf` o `<prefijo>_csrf`, prefijo `COOKIE_PREFIX` del shell; lo resuelve
 `createFetchHttpClient` del contrato con `readCsrfToken()`).
 
 ## Instalación
 
-Paquete **privado** (GitHub Packages, ver [ADR 0006](https://github.com/josepanz/konnectere-platform/blob/master/docs/adr/0006-scope-npm-alias.md)).
+Paquete **privado** (GitHub Packages, ver [ADR 0006](https://github.com/konnectere/konnectere-platform/blob/master/docs/adr/0006-scope-npm-alias.md)).
 
 `.npmrc` del consumidor y token `read:packages` en `~/.npmrc` (pnpm 12 ignora `${VAR}` en el `.npmrc` del proyecto):
 
 ```ini
-@josepanz:registry=https://npm.pkg.github.com
+@konnectere:registry=https://npm.pkg.github.com
 ```
 
 ```json
 {
   "dependencies": {
-    "@konnectere/auth-web": "npm:@josepanz/konnectere-auth-web@^1.0.0",
-    "@konnectere/contracts": "npm:@josepanz/konnectere-contracts@^1.1.0",
-    "@konnectere/ui": "npm:@josepanz/konnectere-ui@^1.1.0",
+    "@konnectere/auth-web": "npm:@konnectere/konnectere-auth-web@^1.0.0",
+    "@konnectere/contracts": "npm:@konnectere/konnectere-contracts@^1.1.0",
+    "@konnectere/ui": "npm:@konnectere/konnectere-ui@^1.1.0",
     "@tanstack/react-query": "^5.0.0",
     "@tanstack/react-table": "^9.3.0",
     "react": "^19.2.0",
